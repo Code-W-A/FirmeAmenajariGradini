@@ -114,7 +114,9 @@ async function main() {
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
   const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-05-08";
   const token =
-    process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_READ_TOKEN;
+    process.env.SANITY_API_WRITE_TOKEN ||
+    process.env.SANITY_API_TOKEN_WRITE ||
+    process.env.SANITY_API_READ_TOKEN;
 
   if (!projectId) {
     console.error("Missing NEXT_PUBLIC_SANITY_PROJECT_ID in env.");
@@ -122,7 +124,7 @@ async function main() {
   }
   if (!token) {
     console.error(
-      "Missing SANITY_API_WRITE_TOKEN (or SANITY_API_READ_TOKEN) in env."
+      "Missing SANITY_API_WRITE_TOKEN, SANITY_API_TOKEN_WRITE, or SANITY_API_READ_TOKEN in env."
     );
     process.exit(1);
   }
