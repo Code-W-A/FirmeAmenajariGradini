@@ -1,6 +1,6 @@
 // import ScrollToTop from "@/components/common/ScrollTop";
 import "../public/assets/scss/index.scss";
-import { Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { getSiteSettings } from "@/lib/sanity/queries";
 import { canonicalUrl } from "@/utils/siteUrl";
@@ -108,9 +108,24 @@ export async function generateMetadata() {
   };
 }
 
-const nunito = Nunito({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+const nunito = localFont({
+  src: [
+    {
+      path: "./fonts/nunito-latin-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/nunito-latin-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/nunito-latin-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   display: "swap",
 });
 
