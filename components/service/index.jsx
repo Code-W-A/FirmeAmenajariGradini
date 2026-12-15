@@ -7,7 +7,7 @@ import PopupSignInUp from "../common/PopupSignInUp";
 import BreadCrumbBanner from "./BreadCrumbBanner";
 import SingleService from "./SingleService";
 
-const index = () => {
+const index = ({ breadcrumbs }) => {
   return (
     <>
       {/* <!-- Main Header Nav --> */}
@@ -20,7 +20,7 @@ const index = () => {
       <PopupSignInUp />
 
       {/* <!-- Inner Page Breadcrumb --> */}
-      <BreadCrumbBanner />
+      <BreadCrumbBanner breadcrumbs={breadcrumbs} />
 
       {/* <!-- Service Section Area --> */}
       <section className="our-service pb30">

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { slugOptions, slugValidation } from "./slugField";
 
 export const article = defineType({
   name: "article",
@@ -15,8 +16,8 @@ export const article = defineType({
       name: "slug",
       title: "Slug /blog/[slug]",
       type: "slug",
-      options: { source: "title", maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      options: slugOptions("title"),
+      validation: slugValidation(),
     }),
     defineField({
       name: "published",

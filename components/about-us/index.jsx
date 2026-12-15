@@ -11,7 +11,7 @@ import BreadCrumbBanner from "./BreadCrumbBanner";
 import Team from "./Team";
 import OurMission from "./OurMission";
 
-const index = () => {
+const index = ({ breadcrumbs }) => {
   return (
     <>
       {/* <!-- Main Header Nav --> */}
@@ -24,7 +24,7 @@ const index = () => {
       <PopupSignInUp />
 
       {/* <!-- Inner Page Breadcrumb --> */}
-      <BreadCrumbBanner />
+      <BreadCrumbBanner breadcrumbs={breadcrumbs} />
 
       {/* <!-- About Text Content --> */}
       <section className="about-section pt-0">

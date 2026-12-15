@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { slugOptions, slugValidation } from "./slugField";
 import { isReservedSlug } from "../../utils/reservedPaths";
 
 export const localLandingPage = defineType({
@@ -17,15 +18,12 @@ export const localLandingPage = defineType({
       title: "Slug URL existent",
       type: "slug",
       description: "Fara slash. Ex: amenajari-gradini-cluj-napoca",
-      options: { source: "title", maxLength: 96 },
-      validation: (Rule) =>
-        Rule.required().custom((slug) => {
-          const current = slug?.current || "";
-          if (isReservedSlug(current)) {
-            return "Slug-ul se suprapune cu o ruta statica a site-ului.";
-          }
-          return true;
-        }),
+      options: slugOptions("title"),
+      validation: slugValidation((current) =>
+        isReservedSlug(current)
+          ? "Slug-ul se suprapune cu o ruta statica a site-ului."
+          : true
+      ),
     }),
     defineField({
       name: "published",

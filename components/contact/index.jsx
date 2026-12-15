@@ -10,7 +10,7 @@ import BreadCrumbBanner from "./BreadCrumbBanner";
 import Form from "./Form";
 import SidebarListings from "../agency-details/SidebarListings";
 
-const index = ({ hasEditorialHeading }) => {
+const index = ({ hasEditorialHeading, editorial = null, breadcrumbs }) => {
   return (
     <>
       {/* <!-- Main Header Nav --> */}
@@ -23,7 +23,12 @@ const index = ({ hasEditorialHeading }) => {
       <PopupSignInUp />
 
       {/* <!-- Inner Page Breadcrumb --> */}
-      <BreadCrumbBanner hasEditorialHeading={hasEditorialHeading} />
+      <BreadCrumbBanner
+        hasEditorialHeading={hasEditorialHeading}
+        breadcrumbs={breadcrumbs}
+      />
+
+      {editorial}
 
       {/* <!-- Our Contact --> */}
       <section className="our-contact pb0 bgc-f7">

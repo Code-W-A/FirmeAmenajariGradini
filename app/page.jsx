@@ -1,6 +1,6 @@
 import Wrapper from "@/components/layout/Wrapper";
 import HomeMain from "./(homes)/home-page/page";
-import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
+import JsonLd from "@/components/common/JsonLd";
 import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import { pageTitle } from "@/utils/seoTitle";
@@ -30,17 +30,11 @@ export default async function Home() {
     url: canonicalUrl("/"),
     description:
       "Director national cu firme de amenajari gradini, peisagisti si servicii de intretinere spatii verzi.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: canonicalUrl("/amenajari-gradini?slug={search_term_string}"),
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return (
     <>
       <JsonLd data={webPageLd} />
-      <BreadcrumbsJsonLd items={[{ name: "Acasa", path: "/" }]} />
 
       <Wrapper>
         <HomeMain />

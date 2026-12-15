@@ -2,7 +2,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import { pageTitle } from "@/utils/seoTitle";
-import { companyListPath, companyPageCount } from "@/utils/companyList";
+import {
+  COMPANY_PAGE_SIZE,
+  companyListPath,
+  companyPageCount,
+} from "@/utils/companyList";
 import { getPublishedCompanyCount } from "@/lib/sanity/queries";
 import {
   NationalListing,
@@ -20,8 +24,13 @@ export async function generateMetadata({ params }) {
   const page = pageNumber(params.page);
   const path = companyListPath(page || 2);
   const title = `Firme de amenajari gradini, pagina ${page || ""}`.trim();
+  const total = page ? await getPublishedCompanyCount() : 0;
+  const from = page ? (page - 1) * COMPANY_PAGE_SIZE + 1 : 0;
+  const to = Math.min(page * COMPANY_PAGE_SIZE, total);
   const description =
-    "Continuarea listei nationale de firme de amenajari gradini si spatii verzi.";
+    page && total >= from
+      ? `Pagina ${page} din ${companyPageCount(total)}: firmele ${from}–${to} din ${total} firme de amenajari gradini si spatii verzi din Romania, cu contacte si zone deservite.`
+      : `Pagina ${page || ""} a listei nationale de firme de amenajari gradini si spatii verzi din Romania.`;
 
   return {
     title: pageTitle(title),

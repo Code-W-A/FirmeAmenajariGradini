@@ -8,10 +8,9 @@ import {
   getLandingPagesByCountySlug,
 } from "@/lib/sanity/queries";
 import { notFound } from "next/navigation";
-import { filtrareOferte } from "@/utils/commonUtils";
 import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import { buildFaqPageLd, buildItemListLd } from "@/utils/schemaOrg";
-import { seoCanonical } from "@/utils/seoIndexing";
+import { countySeo, seoCanonical } from "@/utils/seoIndexing";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import { pageTitle } from "@/utils/seoTitle";
 import {
@@ -25,7 +24,7 @@ export async function generateStaticParams() {
   return await getCountySlugs();
 }
 
-export async function generateMetadata({ params, searchParams }) {
+export async function generateMetadata({ params }) {
   const county = await getCountyBySlug(params.id);
   const judetParam = county?.name || params.id;
   const title = `Specialisti in peisagistica si gradinarit ${judetParam}`;
@@ -54,13 +53,13 @@ export async function generateMetadata({ params, searchParams }) {
     alternates: {
       canonical,
     },
-    robots: (county?.seo?.noIndex || searchParams?.slug)
+    robots: (!county || countySeo(county).noIndex)
       ? { index: false, follow: true }
       : undefined,
   };
 }
 
-const index = async ({ params, searchParams }) => {
+const index = async ({ params }) => {
   const county = await getCountyBySlug(params.id);
   if (!county) notFound();
 
@@ -70,16 +69,17 @@ const index = async ({ params, searchParams }) => {
     getLandingPagesByCountySlug(params.id),
     getLandingPageRoutes(),
   ]);
-  const searchKey = searchParams?.slug;
-  const data = {
-    county,
-    localitati,
-    firms: searchKey ? await filtrareOferte(firms, searchKey) : firms,
-  };
+  // ?slug= is filtered in the browser (SearchableCompanies): the page stays ISR.
+  const data = { county, localitati, firms };
 
   const judetParam = data.county.name;
   const h1Title = `Firme de amenajari gradini si spatii verzi in ${judetParam}`;
 
+  const breadcrumbs = [
+    { name: "Acasa", path: "/" },
+    { name: "Amenajari gradini", path: "/amenajari-gradini" },
+    { name: judetParam, path: `/judet/${params.id}` },
+  ];
   const webPageLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -100,20 +100,14 @@ const index = async ({ params, searchParams }) => {
       <JsonLd data={webPageLd} />
       <JsonLd data={itemListLd} />
       <JsonLd data={faqPageLd} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Judete", path: "/amenajari-gradini" },
-          { name: judetParam, path: `/judet/${params.id}` },
-        ]}
-      />
+      <BreadcrumbsJsonLd items={breadcrumbs} />
 
       <Judete
         data={data}
         judet={judetParam}
         h1Title={h1Title}
         params={params}
-        searchParams={searchKey}
+        breadcrumbs={breadcrumbs}
         internalLinks={internalLinks}
         countySlug={params.id}
         landingRoutes={landingRoutes}

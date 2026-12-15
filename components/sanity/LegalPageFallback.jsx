@@ -1,25 +1,16 @@
 import Link from "next/link";
-import Header from "@/components/common/header/DefaultHeader";
-import MobileMenu from "@/components/common/header/MobileMenu";
-import Footer from "@/components/common/footer/Footer";
+import SiteShell from "@/components/layout/SiteShell";
+import BreadCrumb from "@/components/common/BreadCrumb";
 
-export default function LegalPageFallback({ title }) {
+export default function LegalPageFallback({ title, breadcrumbs }) {
   return (
-    <>
-      <Header />
-      <MobileMenu />
-      <main className="container py-5">
+    <SiteShell>
+      <div className="container py-5">
+        <BreadCrumb items={breadcrumbs} />
         <h1>{title}</h1>
         <p>Documentul este momentan indisponibil.</p>
         <Link href="/contact">Contactează-ne pentru informații</Link>
-      </main>
-      <footer className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </footer>
-    </>
+      </div>
+    </SiteShell>
   );
 }

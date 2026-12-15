@@ -10,7 +10,7 @@ const SectiuneIncredere = () => {
           <div className="p10">
             <Image
               src="/assets/categorii/amenajari-gradini-si-spatii-verzi.svg" // Calea relativă la directorul public
-              alt="Tooth Icon" // Adaugă un text alternativ pentru accesibilitate
+              alt=""
               width={50} // Specifică lățimea dorită
               height={50} // Specifică înălțimea dorită
             />
@@ -43,7 +43,7 @@ const SectiuneIncredere = () => {
           <div className="p10">
             <Image
               src="/assets/categorii/amenajari-gradini-si-spatii-verzi.svg" // Calea relativă la directorul public
-              alt="Tooth Icon" // Adaugă un text alternativ pentru accesibilitate
+              alt=""
               width={50} // Specifică lățimea dorită
               height={50} // Specifică înălțimea dorită
             />
@@ -74,7 +74,7 @@ const SectiuneIncredere = () => {
           <div className="p10">
             <Image
               src="/assets/categorii/amenajari-gradini-si-spatii-verzi.svg" // Calea relativă la directorul public
-              alt="Tooth Icon" // Adaugă un text alternativ pentru accesibilitate
+              alt=""
               width={50} // Specifică lățimea dorită
               height={50} // Specifică înălțimea dorită
             />

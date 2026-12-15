@@ -1,8 +1,14 @@
+import { canonicalUrl } from "@/utils/siteUrl";
 import AboutUs from "@/components/about-us";
 import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import StaticPageContent from "@/components/sanity/StaticPageContent";
 import { getStaticPageBySlug } from "@/lib/sanity/queries";
 import { getStaticPageMetadata } from "@/lib/sanity/staticPage";
+
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Despre noi", path: "/despre-noi" },
+];
 
 const fallbackMetadata = {
   title: "Despre noi",
@@ -19,6 +25,7 @@ const index = async () => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    url: canonicalUrl("/despre-noi"),
     name: "Despre FirmeAmenajariGradina.ro",
     description:
       "Afla mai multe despre FirmeAmenajariGradina.ro – directorul national de firme de amenajari gradini si spatii verzi.",
@@ -27,14 +34,13 @@ const index = async () => {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Despre noi", path: "/despre-noi" },
-        ]}
-      />
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
 
-      {page ? <StaticPageContent page={page} /> : <AboutUs />}
+      {page ? (
+        <StaticPageContent page={page} breadcrumbs={BREADCRUMBS} />
+      ) : (
+        <AboutUs breadcrumbs={BREADCRUMBS} />
+      )}
     </>
   );
 };

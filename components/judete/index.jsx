@@ -19,6 +19,7 @@ import SidebarListing from "../common/listing/SidebarListing";
 import BreadCrumbBanner from "./BreadCrumbBanner";
 import FirmaItem from "./FirmaItem";
 import InternalLinksSection from "@/components/common/InternalLinksSection";
+import SearchableCompanies from "@/components/listings/SearchableCompanies";
 
 import { capitalizeFirstLetter } from "@/utils/strintText";
 
@@ -26,7 +27,7 @@ const index = async ({
   data,
   judet,
   params,
-  searchParams,
+  breadcrumbs,
   h1Title,
   internalLinks = [],
   countySlug,
@@ -71,7 +72,7 @@ const index = async ({
             <div className="col-lg-12">
               <div className="home_content listing slider_style pt30">
                 <div className="home-text home6 text-center">
-                  <BreadCrumb csName={"color-white"} />
+                  <BreadCrumb items={breadcrumbs} csName="color-white" />
                   <h1 className="fz40 color-white">{pageH1}</h1>
                   <p className="fz18 color-white">
                     Firme pregatite sa proiecteze, amenajeze si sa intretina
@@ -98,13 +99,15 @@ const index = async ({
         <div className="container">
           <div className="row pt30">
             <div className="col-md-12 col-lg-12">
-              <div className="row">
-                {data.firms.length ? (
-                  <FirmaItem params={params} firme={data.firms} />
-                ) : (
-                  <p>Momentan nu sunt firme listate pentru această selecție.</p>
-                )}
-              </div>
+              <SearchableCompanies judet={countySlug || params?.id}>
+                <div className="row">
+                  {data.firms.length ? (
+                    <FirmaItem params={params} firme={data.firms} />
+                  ) : (
+                    <p>Momentan nu sunt firme listate pentru această selecție.</p>
+                  )}
+                </div>
+              </SearchableCompanies>
             </div>
             {/* End  .col */}
             {/* <div className="col-md-4 col-lg-4">

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { slugOptions, slugValidation } from "./slugField";
 
 export const county = defineType({
   name: "county",
@@ -15,8 +16,8 @@ export const county = defineType({
       name: "slug",
       title: "Slug compatibil /judet/[id]",
       type: "slug",
-      options: { source: "name", maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      options: slugOptions("name"),
+      validation: slugValidation(),
     }),
     defineField({
       name: "intro",

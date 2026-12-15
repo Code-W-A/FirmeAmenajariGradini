@@ -4,12 +4,29 @@ import { buildItemListLd } from "@/utils/schemaOrg";
 import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import { pageTitle } from "@/utils/seoTitle";
+import ListSearch from "@/components/common/ListSearch";
 import {
   getCounties,
   getCities,
+  getLandingPageRoutes,
   getPublishedCompanies,
   getServiceCategories,
 } from "@/lib/sanity/queries";
+
+// The search form is a client component: pass it only the fields it uses.
+const pickOptions = (rows, fields = []) =>
+  (rows || [])
+    .filter((row) => row?.slug && row?.siteName)
+    .map((row) => ({
+      slug: row.slug,
+      siteName: row.siteName,
+      ...Object.fromEntries(fields.map((field) => [field, row[field]])),
+    }));
+
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Cauta", path: "/cauta" },
+];
 
 export const metadata = {
   title: pageTitle("Cauta firme de amenajari spatii verzi"),
@@ -32,16 +49,17 @@ export const revalidate = 60; // revalidate at most every minute , hour at 3600
 
 export async function getServerData(params) {
   try {
-    const [judete, categorii, localitati, firme] = await Promise.all([
+    const [judete, categorii, localitati, firme, landingRoutes] = await Promise.all([
       getCounties(),
       getServiceCategories(),
       getCities(),
       getPublishedCompanies({ limit: 200 }),
+      getLandingPageRoutes(),
     ]);
-    return { judete, categorii, localitati, firme };
+    return { judete, categorii, localitati, firme, landingRoutes };
   } catch (error) {
     console.error("Failed to fetch locations:", error);
-    return { judete: [], categorii: [], localitati: [], firme: [] };
+    return { judete: [], categorii: [], localitati: [], firme: [], landingRoutes: [] };
   }
 }
 
@@ -63,12 +81,7 @@ const index = async ({ params }) => {
     <>
       <JsonLd data={webPageLd} />
       <JsonLd data={itemListLd} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Cauta", path: "/cauta" },
-        ]}
-      />
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
 
       <SliderStyle
         params={params.clinici}
@@ -78,6 +91,16 @@ const index = async ({ params }) => {
         firme={data.firme}
         renderMode="listing"
         h1Title="Cauta firme de amenajari gradini si spatii verzi"
+        breadcrumbs={BREADCRUMBS}
+        searchForm={
+          <ListSearch
+            className="mt0"
+            judete={pickOptions(data.judete)}
+            categorii={pickOptions(data.categorii)}
+            localitati={pickOptions(data.localitati, ["countySlug"])}
+            landingRoutes={data.landingRoutes}
+          />
+        }
       />
     </>
   );

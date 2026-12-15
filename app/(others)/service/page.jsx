@@ -1,7 +1,13 @@
 import Service from "@/components/service";
+import { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import StaticPageContent from "@/components/sanity/StaticPageContent";
 import { getStaticPageBySlug } from "@/lib/sanity/queries";
 import { getStaticPageMetadata } from "@/lib/sanity/staticPage";
+
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Servicii", path: "/service" },
+];
 
 const fallbackMetadata = {
   title: "Servicii",
@@ -16,7 +22,12 @@ const index = async () => {
   const page = await getStaticPageBySlug("service");
   return (
     <>
-      {page ? <StaticPageContent page={page} /> : <Service />}
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
+      {page ? (
+        <StaticPageContent page={page} breadcrumbs={BREADCRUMBS} />
+      ) : (
+        <Service breadcrumbs={BREADCRUMBS} />
+      )}
     </>
   );
 };

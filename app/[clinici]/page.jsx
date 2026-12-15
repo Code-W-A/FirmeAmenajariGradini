@@ -133,6 +133,7 @@ const index = async ({ params }) => {
         h1Title={h1Title}
         landingPage={page}
         internalLinks={internalLinks}
+        breadcrumbs={breadcrumbs}
       />
     </>
   );

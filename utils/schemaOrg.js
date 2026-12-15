@@ -2,6 +2,7 @@ import { parseDateToISO } from "./timeUtils";
 import { replaceSpacesWithDashes } from "./strintText";
 import { canonicalUrl } from "./siteUrl";
 import { buildCompanyPath } from "./companyPath";
+import { priceRangeOf, validOpeningHours } from "./openingHours";
 
 function isNonEmpty(v) {
   if (v == null) return false;
@@ -46,47 +47,13 @@ function buildFaqItems(faq) {
     }));
 }
 
-function validTime(value) {
-  return typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
-}
-
 function buildOpeningHoursSpecification(openingHours) {
-  if (!Array.isArray(openingHours)) return [];
-
-  return openingHours
-    .filter(
-      (item) =>
-        isNonEmpty(item?.dayOfWeek) &&
-        validTime(item?.opens) &&
-        validTime(item?.closes)
-    )
-    .map((item) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: item.dayOfWeek,
-      opens: item.opens,
-      closes: item.closes,
-    }));
-}
-
-function buildAggregateRating(rating) {
-  const ratingValue = Number(rating?.ratingValue);
-  const reviewCount = Number(rating?.reviewCount);
-
-  if (
-    Number.isNaN(ratingValue) ||
-    Number.isNaN(reviewCount) ||
-    ratingValue < 1 ||
-    ratingValue > 5 ||
-    reviewCount < 1
-  ) {
-    return null;
-  }
-
-  return {
-    "@type": "AggregateRating",
-    ratingValue,
-    reviewCount,
-  };
+  return validOpeningHours(openingHours).map((item) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: item.dayOfWeek,
+    opens: item.opens,
+    closes: item.closes,
+  }));
 }
 
 export function buildOrganizationLd() {
@@ -192,9 +159,6 @@ export function buildLocalBusinessLd(firma, _siteUrl, pagePath) {
   const openingHoursSpecification = buildOpeningHoursSpecification(
     firma.structuredData?.openingHours
   );
-  const aggregateRating = buildAggregateRating(
-    firma.structuredData?.aggregateRating
-  );
 
   return pick({
     "@context": "https://schema.org",
@@ -214,7 +178,7 @@ export function buildLocalBusinessLd(firma, _siteUrl, pagePath) {
     address: Object.keys(address).length > 1 ? address : undefined,
     geo: geo || undefined,
     hasMap: hasMap || undefined,
-    priceRange: firma.structuredData?.priceRange,
+    priceRange: priceRangeOf(firma) || undefined,
     openingHoursSpecification: openingHoursSpecification.length
       ? openingHoursSpecification
       : undefined,
@@ -222,7 +186,6 @@ export function buildLocalBusinessLd(firma, _siteUrl, pagePath) {
     serviceType: firma.categorie,
     makesOffer: makesOffer || undefined,
     sameAs: sameAs.length ? sameAs : undefined,
-    aggregateRating: aggregateRating || undefined,
   });
 }
 
@@ -283,10 +246,9 @@ export function buildArticleLd(article, _siteUrl, pagePath) {
     image: article.image?.finalUri ? [article.image.finalUri] : undefined,
     datePublished: datePublished || undefined,
     dateModified: dateModified || undefined,
-    author: {
-      "@type": "Organization",
-      name: "FirmeAmenajariGradina.ro",
-    },
+    author: article.author
+      ? { "@type": "Person", name: article.author }
+      : { "@type": "Organization", name: "FirmeAmenajariGradina.ro", url: canonicalUrl("/") },
     publisher: {
       "@type": "Organization",
       name: "FirmeAmenajariGradina.ro",

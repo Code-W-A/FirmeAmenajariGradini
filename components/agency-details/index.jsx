@@ -1,7 +1,6 @@
 import Image from "next/image";
 import CopyrightFooter from "../../components/common/footer/CopyrightFooter";
 import Footer from "../../components/common/footer/Footer";
-import Header from "../../components/common/header/DefaultHeader";
 import MobileMenu from "../../components/common/header/MobileMenu";
 import PopupSignInUp from "../../components/common/PopupSignInUp";
 import BreadCrumb2 from "./BreadCrumb2";
@@ -13,8 +12,6 @@ import PropertyHeader from "./PropertyHeader";
 const index = ({ firma }) => {
   return (
     <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
 
       {/* <!--  Mobile Menu --> */}
       {/* <MobileMenu /> */}

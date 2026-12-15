@@ -5,6 +5,11 @@ import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import { pageTitle } from "@/utils/seoTitle";
 
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Blog", path: "/blog" },
+];
+
 export const metadata = {
   title: pageTitle("Blog amenajari gradini si spatii verzi"),
   description:
@@ -26,13 +31,8 @@ const index = async () => {
 
   return (
     <>
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Blog", path: "/blog" },
-        ]}
-      />
-      <BlogV1 articole={articole} />
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
+      <BlogV1 articole={articole} breadcrumbs={BREADCRUMBS} />
     </>
   );
 };

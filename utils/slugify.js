@@ -1,12 +1,26 @@
+export const SLUG_MAX_LENGTH = 96;
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export function slugify(str) {
   if (!str) return "";
   return String(str)
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 96);
+    .slice(0, SLUG_MAX_LENGTH)
+    .replace(/-+$/g, "");
+}
+
+// The form every URL segment built from a slug has: what slugify() returns.
+export function isValidSlug(value) {
+  return (
+    typeof value === "string" &&
+    value.length <= SLUG_MAX_LENGTH &&
+    SLUG_PATTERN.test(value)
+  );
 }
 
 export function slugifyFirma(firma) {

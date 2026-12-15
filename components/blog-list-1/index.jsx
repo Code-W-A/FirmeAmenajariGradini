@@ -1,5 +1,3 @@
-import BlogSidebar from "../common/blog/BlogSidebar";
-import Pagination from "../common/blog/Pagination";
 import CopyrightFooter from "../common/footer/CopyrightFooter";
 import Footer from "../common/footer/Footer";
 import Header from "../common/header/DefaultHeader";
@@ -7,8 +5,9 @@ import MobileMenu from "../common/header/MobileMenu";
 import PopupSignInUp from "../common/PopupSignInUp";
 import BreadCrumbBlog from "./BreadCrumbBlog";
 import Blog from "./Blog";
+import RecentArticles from "./RecentArticles";
 
-const index = ({ articole = [] }) => {
+const index = ({ articole = [], breadcrumbs }) => {
   return (
     <>
       {/* <!-- Main Header Nav --> */}
@@ -25,7 +24,7 @@ const index = ({ articole = [] }) => {
         <div className="container">
           <div className="row">
             <div className="col-xl-6">
-              <BreadCrumbBlog />
+              <BreadCrumbBlog breadcrumbs={breadcrumbs} />
             </div>
           </div>
           {/* End .row */}
@@ -35,17 +34,12 @@ const index = ({ articole = [] }) => {
               <div className="main_blog_post_content">
                 <Blog articole={articole} />
                 {/* End blog item */}
-
-                <div className="mbp_pagination mt20">
-                  <Pagination />
-                </div>
-                {/* End .mbp_pagination */}
               </div>
             </div>
             {/* End .col */}
 
             <div className="col-lg-4 col-xl-4 order-1 order-md-2">
-              <BlogSidebar />
+              <RecentArticles articole={articole} />
             </div>
             {/* End Sidebar column */}
           </div>

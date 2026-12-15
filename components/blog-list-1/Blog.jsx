@@ -1,19 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
+import PostDate from "@/components/common/PostDate";
 
 const FALLBACK_IMAGE = "/assets/categorii/amenajari-gradini-si-spatii-verzi.svg";
 
 const Blog = ({ articole = [] }) => {
   return (
     <>
-      {articole.map((item) => (
+      {articole.map((item, index) => (
         <div className="for_blog feat_property" key={item._id || item.slug}>
           <div className="thumb">
             <Link href={`/blog/${item.slug}`}>
               <Image
                 width={731}
                 height={438}
-                priority
+                priority={index === 0}
                 className="img-whp cover w-100"
                 src={item?.image?.finalUri || FALLBACK_IMAGE}
                 alt={item?.image?.alt || item?.siteName || "Articol blog"}
@@ -37,7 +38,7 @@ const Blog = ({ articole = [] }) => {
                 <li className="list-inline-item">
                   <span>
                     <span className="flaticon-calendar pr10"></span>{" "}
-                    {item.firstUploadDate}
+                    <PostDate value={item.firstUploadDate} />
                   </span>
                 </li>
               </ul>

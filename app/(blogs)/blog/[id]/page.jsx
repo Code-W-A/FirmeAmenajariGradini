@@ -4,6 +4,8 @@ import Social from "@/components/common/footer/Social";
 import Header from "@/components/common/header/DefaultHeader";
 import MobileMenu from "@/components/common/header/MobileMenu";
 import Image from "next/image";
+import PostDate from "@/components/common/PostDate";
+import BreadCrumb from "@/components/common/BreadCrumb";
 import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import { buildArticleLd } from "@/utils/schemaOrg";
 import {
@@ -86,6 +88,11 @@ const BlogDetailsDynamic = async ({ params }) => {
     getRelatedLandingPagesForArticle(blog, { limit: 4 }),
     getRelatedCompaniesForArticle(blog, { limit: 4 }),
   ]);
+  const breadcrumbs = [
+    { name: "Acasa", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: blog?.siteName || "Articol", path: `/blog/${params.id}` },
+  ];
   const articleLd = buildArticleLd(blog, null, seoCanonical(`/blog/${params.id}`, blog.seo));
   const internalLinks = createInternalLinks(
     [
@@ -98,16 +105,7 @@ const BlogDetailsDynamic = async ({ params }) => {
   return (
     <>
       <JsonLd data={articleLd} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Blog", path: "/blog" },
-          {
-            name: blog?.siteName || "Articol",
-            path: `/blog/${params.id}`,
-          },
-        ]}
-      />
+      <BreadcrumbsJsonLd items={breadcrumbs} />
 
       {/* <!-- Main Header Nav --> */}
       <Header />
@@ -129,13 +127,14 @@ const BlogDetailsDynamic = async ({ params }) => {
             <div className="col-lg-12">
               <div className="main_blog_post_content">
                 <div className="mbp_thumb_post">
+                  <BreadCrumb items={breadcrumbs} />
                   <h1 className="blog_sp_title">{blog?.siteName}</h1>
                   <ul className="blog_sp_post_meta">
                     <li className="list-inline-item">
                       <span className="flaticon-calendar"></span>
                     </li>
                     <li className="list-inline-item">
-                      <span>{blog?.firstUploadDate}</span>
+                      <PostDate value={blog?.publishedAt || blog?.firstUploadDate} />
                     </li>
                   </ul>
                   <div className="thumb">

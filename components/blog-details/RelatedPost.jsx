@@ -1,6 +1,7 @@
 import Link from "next/link";
 import relatedPostContent from "../../data/blogs";
 import Image from "next/image";
+import PostDate from "@/components/common/PostDate";
 const FALLBACK_IMAGE = "/assets/categorii/amenajari-gradini-si-spatii-verzi.svg";
 
 const RelatedPost = ({ articole = [] }) => {
@@ -36,7 +37,7 @@ const RelatedPost = ({ articole = [] }) => {
                     <i className="flaticon-calendar"></i>
                   </li>
                   <li className="list-inline-item">
-                    <span>{item?.firstUploadDate}</span>
+                    <PostDate value={item?.firstUploadDate} />
                   </li>
                 </ul>
                 <p>{item?.metaDescription?.slice(0, 65)}</p>

@@ -1,16 +1,11 @@
 "use client";
 
-import {
-  addKeyword,
-  addLocation,
-} from "../../features/properties/propertiesSlice";
-import PricingRangeSlider from "./PricingRangeSlider";
-import CheckBoxFilter from "./CheckBoxFilter";
-import GlobalSelectBox from "./GlobalSelectBox";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { buildSearchPath } from "@/utils/searchDestination";
 
+// Search form: category, county, a city of that county and free text. Every
+// field is optional; buildSearchPath picks the page that shows the result.
 const ListSearchInputs = ({
   className = "",
   judete = [],
@@ -19,84 +14,55 @@ const ListSearchInputs = ({
   landingRoutes = [],
 }) => {
   const router = useRouter();
-  const [selectedJudet, setSelectedJudet] = useState("");
-  const [selectedLocalitate, setSelectedLocalitate] = useState("");
-  const [selectedCategorie, setSelectedCategorie] = useState("");
-  const [localitati, setLocalitati] = useState([]);
-  const [isJudetSelected, setIsJudetSelected] = useState(true);
-  const [isLocalitateSelected, setIsLocalitateSelected] = useState(true);
+  const [countySlug, setCountySlug] = useState("");
+  const [citySlug, setCitySlug] = useState("");
+  const [categorySlug, setCategorySlug] = useState("");
   const [searchKey, setSearchKey] = useState("");
-  const [isCateogireSelected, setIsCategorieSelected] = useState(true);
 
-  // Handler pentru schimbarea selectiei de judete
-  const handleJudetChange = async (e) => {
-    const judetSelectedName = e.target.value; // Numele județului selectat, un string
-    setSelectedJudet(judetSelectedName);
-    setSelectedLocalitate("");
-    setIsLocalitateSelected(true);
-    setIsJudetSelected(!!judetSelectedName);
+  const localitati = countySlug
+    ? allLocalitati.filter((city) => city.countySlug === countySlug)
+    : [];
 
-    // Găsește obiectul județului selectat bazat pe `siteName`
-    const judetSelected = judete.find(
-      (judet) => judet.siteName === judetSelectedName
-    );
-
-    if (judetSelected) {
-      const filteredLocalitati = allLocalitati.filter(
-        (location) =>
-          location.judet === judetSelected.siteName ||
-          location.countySlug === judetSelected.slug
-      );
-      setLocalitati(filteredLocalitati);
-    } else {
-      // Dacă nu găsim județul selectat, resetăm localitățile
-      setLocalitati([]);
-    }
+  const handleCountyChange = (e) => {
+    setCountySlug(e.target.value);
+    setCitySlug("");
   };
 
-  const handleLocalitateChange = (e) => {
-// Acesta ar trebui să arate numele localității ca string
-    setSelectedLocalitate(e.target.value);
-    setIsLocalitateSelected(!!e.target.value);
-  };
-
-  // submit handler
-  const submitHandler = () => {
-    const county = judete.find((item) => item.siteName === selectedJudet);
-    const city = localitati.find((item) => item.siteName === selectedLocalitate);
-    const category = categorii.find((item) => item.siteName === selectedCategorie);
-
+  const submitHandler = (e) => {
+    e.preventDefault();
     router.push(
       buildSearchPath({
-        countySlug: county?.slug,
-        citySlug: city?.slug,
-        categorySlug: category?.slug,
+        countySlug,
+        citySlug,
+        categorySlug,
         searchKey,
         landings: landingRoutes,
       })
     );
   };
+
   return (
-    <div className={`home1-advnc-search ${className}`}>
+    <form
+      className={`home1-advnc-search ${className}`}
+      role="search"
+      onSubmit={submitHandler}
+    >
       <ul className="h1ads_1st_list mb0">
         <li className="list-inline-item">
           <div className="search_option_two_suplimentar">
             <div className="candidate_revew_select">
               <select
                 aria-label="Alege categorie"
-                className={`selectpicker w100 form-select show-tick ${
-                  !isJudetSelected ? "border-danger" : ""
-                }`}
-                onChange={(e) => setSelectedCategorie(e.target.value)}
-                value={selectedCategorie}
+                className="selectpicker w100 form-select show-tick"
+                onChange={(e) => setCategorySlug(e.target.value)}
+                value={categorySlug}
               >
                 <option value="">Alege categorie</option>
-                {categorii &&
-                  categorii.map((categorie, index) => (
-                    <option key={index} value={categorie.siteName}>
-                      {categorie.siteName}
-                    </option>
-                  ))}
+                {categorii.map((categorie) => (
+                  <option key={categorie.slug} value={categorie.slug}>
+                    {categorie.siteName}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -107,19 +73,16 @@ const ListSearchInputs = ({
             <div className="candidate_revew_select">
               <select
                 aria-label="Alege judet"
-                className={`selectpicker w100 form-select show-tick ${
-                  !isJudetSelected ? "border-danger" : ""
-                }`}
-                onChange={handleJudetChange}
-                value={selectedJudet}
+                className="selectpicker w100 form-select show-tick"
+                onChange={handleCountyChange}
+                value={countySlug}
               >
                 <option value="">Judete</option>
-                {judete &&
-                  judete.map((judet, index) => (
-                    <option key={index} value={judet.siteName}>
-                      {judet.siteName}
-                    </option>
-                  ))}
+                {judete.map((judet) => (
+                  <option key={judet.slug} value={judet.slug}>
+                    {judet.siteName}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -130,20 +93,16 @@ const ListSearchInputs = ({
             <div className="candidate_revew_select">
               <select
                 aria-label="Alege localitate"
-                className={`selectpicker w100 form-select show-tick ${
-                  !isLocalitateSelected ? "border-danger" : ""
-                }`}
-                onChange={handleLocalitateChange}
-                value={selectedLocalitate}
-                disabled={!selectedJudet}
+                className="selectpicker w100 form-select show-tick"
+                onChange={(e) => setCitySlug(e.target.value)}
+                value={citySlug}
+                disabled={!countySlug}
               >
                 <option value="">
-                  {selectedJudet
-                    ? "Localitati"
-                    : "Selecteaza mai intai judetul"}
+                  {countySlug ? "Localitati" : "Alege intai judetul"}
                 </option>
-                {localitati.map((location, index) => (
-                  <option key={index} value={location.siteName}>
+                {localitati.map((location) => (
+                  <option key={location.slug} value={location.slug}>
                     {location.siteName}
                   </option>
                 ))}
@@ -156,8 +115,11 @@ const ListSearchInputs = ({
           <div className="form-group">
             <input
               type="text"
+              name="q"
               className="form-control"
               placeholder="Nume firma..."
+              aria-label="Nume firma"
+              value={searchKey}
               onChange={(e) => setSearchKey(e.target.value)}
             />
           </div>
@@ -166,18 +128,14 @@ const ListSearchInputs = ({
 
         <li className="list-inline-item">
           <div className="search_option_button">
-            <button
-              onClick={submitHandler}
-              type="submit"
-              className="bgc-accent btn btn-thm "
-            >
+            <button type="submit" className="bgc-accent btn btn-thm ">
               Cauta
             </button>
           </div>
         </li>
         {/* End li */}
       </ul>
-    </div>
+    </form>
   );
 };
 

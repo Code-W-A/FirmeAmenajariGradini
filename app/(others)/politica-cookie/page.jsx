@@ -4,6 +4,11 @@ import StaticPageContent from "@/components/sanity/StaticPageContent";
 import { getStaticPageBySlug } from "@/lib/sanity/queries";
 import { getStaticPageMetadata } from "@/lib/sanity/staticPage";
 
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Politica de cookie", path: "/politica-cookie" },
+];
+
 const fallbackMetadata = {
   title: "Politica de cookie",
   description:
@@ -18,13 +23,8 @@ const index = async () => {
   const page = await getStaticPageBySlug("politica-cookie");
   return (
     <>
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Politica de cookie", path: "/politica-cookie" },
-        ]}
-      />
-      {page?.hasBodyText ? <StaticPageContent page={page} /> : <LegalPageFallback title="Politica de cookie-uri" />}
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
+      {page?.hasBodyText ? <StaticPageContent page={page} breadcrumbs={BREADCRUMBS} /> : <LegalPageFallback breadcrumbs={BREADCRUMBS} title="Politica de cookie-uri" />}
     </>
   );
 };

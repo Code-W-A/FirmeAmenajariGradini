@@ -1,10 +1,17 @@
 "use client";
 
-import { handleUploadFirestore } from "@/utils/firestoreUtils";
+import { submitForm } from "@/utils/submitForm";
 import { useState } from "react";
 import { AlertModal } from "../common/AlertModal";
+import { useSpamGuard } from "../common/forms/SpamGuard";
+import {
+  CERERE_FIELDS as FIELDS,
+  lengthProps,
+  PHONE_HINT,
+  PHONE_PATTERN,
+} from "@/lib/forms/rules";
 
-const ContactWithAgent = ({ firma }) => {
+const ContactWithAgent = () => {
   // Definește stările pentru fiecare câmp de input
   const [judet, setJudet] = useState("");
   const [localitate, setLocalitate] = useState("");
@@ -14,6 +21,8 @@ const ContactWithAgent = ({ firma }) => {
   const [email, setEmail] = useState("");
   const [descriereFirma, setDescriereFirma] = useState("");
   const [alert, setAlert] = useState({ message: "", type: "" });
+  const [sending, setSending] = useState(false);
+  const spamGuard = useSpamGuard();
 
   const showAlert = (message, type) => {
     setAlert({ message, type });
@@ -26,9 +35,10 @@ const ContactWithAgent = ({ firma }) => {
   // Funcția de submit pentru formular
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
 
-    // Creează un obiect cu datele de formular
-    const formData = {
+    const result = await submitForm("/api/cereri", {
       judet,
       localitate,
       nume,
@@ -36,33 +46,33 @@ const ContactWithAgent = ({ firma }) => {
       telefon,
       email,
       descriereFirma,
-    };
+      ...spamGuard.payload(),
+    });
+    setSending(false);
 
-    try {
-      // Trimiterea datelor către Firestore
-      await handleUploadFirestore(formData, "Cereri");
-
-      // Afișează mesajul de succes
+    if (!result.ok) {
       showAlert(
-        "Cererea de înscriere a fost trimisă cu succes! Te vom contacta curând.",
-        "success"
+        result.error ||
+          "A apărut o eroare la trimiterea cererii. Te rugăm să încerci din nou.",
+        "danger"
       );
-
-      // Resetează câmpurile formularului
-      setJudet("");
-      setLocalitate("");
-      setNume("");
-      setNumeFirma("");
-      setTelefon("");
-      setEmail("");
-      setDescriereFirma("");
-    } catch (error) {
-      // Afișează mesajul de eroare
-      showAlert(
-        "A apărut o eroare la trimiterea cererii. Te rugăm să încerci din nou.",
-        error.message
-      );
+      return;
     }
+
+    showAlert(
+      "Cererea de înscriere a fost trimisă cu succes! Te vom contacta curând.",
+      "success"
+    );
+
+    // Resetează câmpurile formularului
+    setJudet("");
+    setLocalitate("");
+    setNume("");
+    setNumeFirma("");
+    setTelefon("");
+    setEmail("");
+    setDescriereFirma("");
+    spamGuard.reset();
   };
 
   return (
@@ -71,6 +81,7 @@ const ContactWithAgent = ({ firma }) => {
         <div className="row">
           <div className="col-md-12 order-3 order-md-1">
             <form onSubmit={handleSubmit}>
+              {spamGuard.field}
               <div className="sasw_list mb0">
                 <div className="row">
                   <div className="col-md-6">
@@ -81,6 +92,9 @@ const ContactWithAgent = ({ firma }) => {
                             type="text"
                             className="form-control"
                             placeholder="Judet"
+                            aria-label="Județ"
+                            autoComplete="address-level1"
+                            {...lengthProps(FIELDS.judet)}
                             value={judet}
                             onChange={(e) => setJudet(e.target.value)}
                             required
@@ -93,6 +107,9 @@ const ContactWithAgent = ({ firma }) => {
                             type="text"
                             className="form-control"
                             placeholder="Localitate"
+                            aria-label="Localitate"
+                            autoComplete="address-level2"
+                            {...lengthProps(FIELDS.localitate)}
                             value={localitate}
                             onChange={(e) => setLocalitate(e.target.value)}
                             required
@@ -105,6 +122,9 @@ const ContactWithAgent = ({ firma }) => {
                             type="text"
                             className="form-control"
                             placeholder="Nume"
+                            aria-label="Nume"
+                            autoComplete="name"
+                            {...lengthProps(FIELDS.nume)}
                             value={nume}
                             onChange={(e) => setNume(e.target.value)}
                             required
@@ -117,6 +137,9 @@ const ContactWithAgent = ({ firma }) => {
                             type="text"
                             className="form-control"
                             placeholder="Nume firma"
+                            aria-label="Nume firmă"
+                            autoComplete="organization"
+                            {...lengthProps(FIELDS.numeFirma)}
                             value={numeFirma}
                             onChange={(e) => setNumeFirma(e.target.value)}
                             required
@@ -130,9 +153,15 @@ const ContactWithAgent = ({ firma }) => {
                       <li className="search_area">
                         <div className="form-group mb-3">
                           <input
-                            type="text"
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            pattern={PHONE_PATTERN}
+                            title={PHONE_HINT}
+                            {...lengthProps(FIELDS.telefon)}
                             className="form-control"
                             placeholder="Telefon"
+                            aria-label="Telefon"
                             value={telefon}
                             onChange={(e) => setTelefon(e.target.value)}
                             required
@@ -145,6 +174,9 @@ const ContactWithAgent = ({ firma }) => {
                             type="email"
                             className="form-control"
                             placeholder="E-mail"
+                            aria-label="Email"
+                            autoComplete="email"
+                            {...lengthProps(FIELDS.email)}
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
@@ -163,7 +195,9 @@ const ContactWithAgent = ({ firma }) => {
                             className="form-control"
                             rows="5"
                             required
+                            {...lengthProps(FIELDS.descriereFirma)}
                             placeholder="Descrie firma"
+                            aria-label="Descrie firma"
                             value={descriereFirma}
                             onChange={(e) => setDescriereFirma(e.target.value)}
                           ></textarea>
@@ -174,8 +208,9 @@ const ContactWithAgent = ({ firma }) => {
                           <button
                             type="submit"
                             className="btn btn-thm custom-button-width mx-auto"
+                            disabled={sending}
                           >
-                            Trimite
+                            {sending ? "Se trimite..." : "Trimite"}
                           </button>
                         </div>
                       </li>

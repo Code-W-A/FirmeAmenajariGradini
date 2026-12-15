@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { isIndexablePage } from "@/utils/seoIndexing";
+import { isIndexableCounty } from "@/utils/seoIndexing";
 
 export default function CountyDirectory({ counties }) {
-  const links = counties.filter(
-    ({ slug, name, seo }) => slug && name && isIndexablePage(`/judet/${slug}`, seo)
-  );
+  const links = counties.filter((county) => county?.name && isIndexableCounty(county));
   if (links.length === 0) return null;
 
   return (

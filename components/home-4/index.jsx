@@ -18,6 +18,7 @@ import Button from "../common/CommonButton";
 import SectiuneIncredere from "../common/SectiuneIncredere";
 // import CookieBanner from "../Cookies/CookieBanner";
 import FeaturedItem from "../listing-style/slider-style/FeaturedItem";
+import { isIndexableCounty } from "@/utils/seoIndexing";
 
 const index = async ({ firme, articole, categorii, counties = [] }) => {
   // noStore();
@@ -288,7 +289,7 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
                   Alege o firma de amenajari gradini in apropiere
                 </h2>
                 <p className="fz20 txt-color-third">
-                  Specialistii de pe xdx va ofera servicii de amenajarea
+                  Specialistii de pe FirmeAmenajariGradina.ro va ofera servicii de amenajarea
                   gradini, parcuri si spatii verzi care includ: proiectare,
                   montaj rulouri gazon, sisteme de irigatii, amenajare alei cu
                   pietris sau piatra naturala, amenajare iazuri si fantani,
@@ -304,7 +305,7 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
             </div>
             <div className="col-md-6 col-lg-4 order-1 order-md-2">
               <div className="our_hotoffer d-none d-md-block">
-                <Map />
+                <Map counties={counties.filter(isIndexableCounty)} />
               </div>
             </div>
             {/* End .col */}

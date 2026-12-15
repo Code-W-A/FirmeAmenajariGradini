@@ -43,7 +43,7 @@ const CallToAction = ({ className }) => {
             <div>
               <Image
                 src="/assets/images/callcustomers.svg"
-                alt="Tooth Icon"
+                alt=""
                 width={400} // Poti regla dimensiunea dacă este necesar
                 height={400}
                 objectFit="cover"

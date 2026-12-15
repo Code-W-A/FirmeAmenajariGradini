@@ -1,9 +1,23 @@
 import { isReservedSlug } from "./reservedPaths";
 
-function withSearch(path, searchKey) {
-  const key = String(searchKey || "").trim();
-  if (!key) return path;
-  return `${path}?slug=${encodeURIComponent(key)}`;
+const LISTING_PATH = "/amenajari-gradini";
+
+// Query parameters the county page and the national listing filter by, in the
+// browser (CompanySearchResults). `slug` is the free-text term.
+export const SEARCH_PARAMS = {
+  text: "slug",
+  city: "localitate",
+  category: "categorie",
+};
+
+function withParams(path, params) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    const text = String(value || "").trim();
+    if (text) query.set(key, text);
+  });
+  const search = query.toString();
+  return search ? `${path}?${search}` : path;
 }
 
 function same(left, right) {
@@ -32,6 +46,24 @@ export function findLandingPath(landings, { citySlug, categorySlug } = {}) {
   return `/${matches[0].slug}`;
 }
 
+// The landing page whose scope is exactly the selection: the same city and
+// category and, without a city, the same county (none for national pages).
+function findExactLanding(landings, { countySlug, citySlug, categorySlug }) {
+  const matches = (landings || []).filter(
+    (row) =>
+      row?.slug &&
+      !isReservedSlug(row.slug) &&
+      same(row.citySlug, citySlug) &&
+      same(row.categorySlug, categorySlug) &&
+      (citySlug || same(row.countySlug, countySlug))
+  );
+  return matches.length === 1 ? `/${matches[0].slug}` : null;
+}
+
+// Landing pages are static and do not filter, so a search goes to one only
+// when it shows exactly what was asked and no free text was typed. Any other
+// search goes to the county page or the national listing with its filters as
+// query parameters: the selected county and city are never dropped.
 export function buildSearchPath({
   countySlug,
   citySlug,
@@ -39,11 +71,19 @@ export function buildSearchPath({
   searchKey,
   landings,
 } = {}) {
-  if (citySlug || categorySlug) {
-    const landing = findLandingPath(landings, { citySlug, categorySlug });
-    return withSearch(landing || "/amenajari-gradini", searchKey);
+  const text = String(searchKey || "").trim();
+  if (!text && (citySlug || categorySlug)) {
+    const landing = findExactLanding(landings, {
+      countySlug,
+      citySlug,
+      categorySlug,
+    });
+    if (landing) return landing;
   }
 
-  if (countySlug) return withSearch(`/judet/${countySlug}`, searchKey);
-  return withSearch("/amenajari-gradini", searchKey);
+  return withParams(countySlug ? `/judet/${countySlug}` : LISTING_PATH, {
+    [SEARCH_PARAMS.city]: citySlug,
+    [SEARCH_PARAMS.category]: categorySlug,
+    [SEARCH_PARAMS.text]: text,
+  });
 }

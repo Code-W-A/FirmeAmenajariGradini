@@ -38,7 +38,7 @@ const Form = () => {
               className="form-control required phone"
               required="required"
               type="phone"
-              placeholder="Phone"
+              placeholder="Telefon"
             />
           </div>
         </div>
@@ -66,7 +66,7 @@ const Form = () => {
               className="form-control required"
               rows="8"
               required="required"
-              placeholder="Your Message"
+              placeholder="Mesaj"
             ></textarea>
           </div>
           {/* End .col */}

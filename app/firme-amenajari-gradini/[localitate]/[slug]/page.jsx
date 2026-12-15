@@ -167,6 +167,7 @@ const Page = async ({ params }) => {
         renderMode="detail"
         h1Title={firma.siteName}
         internalLinks={hierarchyLinks}
+        breadcrumbs={breadcrumbs}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { slugOptions, slugValidation } from "./slugField";
 import { GooglePlacesGeopointInput } from "../components/GooglePlacesGeopointInput";
 import { GooglePlacesAddressInput } from "../components/GooglePlacesAddressInput";
 
@@ -17,8 +18,8 @@ export const company = defineType({
       name: "slug",
       title: "Slug /firma/[slug]",
       type: "slug",
-      options: { source: "name", maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      options: slugOptions("name"),
+      validation: slugValidation(),
     }),
     defineField({
       name: "published",
@@ -159,7 +160,7 @@ export const company = defineType({
       title: "Date structurate SEO",
       type: "object",
       description:
-        "Campuri optionale folosite doar pentru JSON-LD cand exista date reale.",
+        "Campuri optionale: programul si intervalul de pret apar pe pagina firmei si in JSON-LD.",
       fields: [
         defineField({
           name: "priceRange",
@@ -235,7 +236,7 @@ export const company = defineType({
           title: "Rating agregat",
           type: "object",
           description:
-            "Completeaza doar cand exista review-uri reale, verificabile.",
+            "Nu se publica pe site si nici in JSON-LD: Google nu accepta rating-uri care nu provin din review-uri afisate pe pagina.",
           fields: [
             defineField({
               name: "ratingValue",

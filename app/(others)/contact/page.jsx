@@ -1,8 +1,14 @@
+import { canonicalUrl } from "@/utils/siteUrl";
 import Contact from "@/components/contact";
 import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import StaticPageContent from "@/components/sanity/StaticPageContent";
 import { getStaticPageBySlug } from "@/lib/sanity/queries";
 import { getStaticPageMetadata } from "@/lib/sanity/staticPage";
+
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Contact", path: "/contact" },
+];
 
 const fallbackMetadata = {
   title: "Contact",
@@ -19,6 +25,7 @@ const index = async () => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    url: canonicalUrl("/contact"),
     name: "Contact – FirmeAmenajariGradina.ro",
     description:
       "Contacteaza echipa FirmeAmenajariGradina.ro pentru intrebari, colaborari sau inscrierea unei firme de amenajari gradini in director.",
@@ -27,15 +34,13 @@ const index = async () => {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ]}
-      />
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
 
-      {page && <StaticPageContent page={page} />}
-      <Contact hasEditorialHeading={Boolean(page)} />
+      <Contact
+        breadcrumbs={BREADCRUMBS}
+        hasEditorialHeading={Boolean(page)}
+        editorial={page && <StaticPageContent page={page} withLayout={false} />}
+      />
     </>
   );
 };

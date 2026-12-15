@@ -28,11 +28,11 @@ function renderSpan(child, markDefs = []) {
 function renderBlock(block) {
   const children = block.children || [];
   const content = children.map((child) => (
-    <span key={child._key || child.text}>{renderSpan(child, block.markDefs)}</span>
+    <span key={child._key || child.text}>
+      {renderSpan(child, block.markDefs)}
+    </span>
   ));
 
-  if (block.listItem === "bullet") return <li>{content}</li>;
-  if (block.listItem === "number") return <li>{content}</li>;
   if (block.style === "h2") return <h2>{content}</h2>;
   if (block.style === "h3") return <h3>{content}</h3>;
   if (block.style === "blockquote") return <blockquote>{content}</blockquote>;
@@ -62,16 +62,52 @@ function renderImage(block) {
   );
 }
 
+function groupBlocks(value) {
+  const groups = [];
+  for (const block of value) {
+    const listType =
+      block._type === "block" || !block._type ? block.listItem : null;
+    const last = groups[groups.length - 1];
+    if (listType && last?.listType === listType) {
+      last.items.push(block);
+    } else if (listType) {
+      groups.push({ listType, key: block._key, items: [block] });
+    } else {
+      groups.push({ block, key: block._key });
+    }
+  }
+  return groups;
+}
+
+function renderListItem(block) {
+  const children = block.children || [];
+  return (
+    <li key={block._key}>
+      {children.map((child) => (
+        <span key={child._key || child.text}>
+          {renderSpan(child, block.markDefs)}
+        </span>
+      ))}
+    </li>
+  );
+}
+
 export default function PortableContent({ value, className = "" }) {
   if (!Array.isArray(value) || value.length === 0) return null;
 
   return (
     <div className={className}>
-      {value.map((block) => {
-        if (block._type === "imageWithAlt") {
-          return <div key={block._key}>{renderImage(block)}</div>;
+      {groupBlocks(value).map((group, index) => {
+        const key = group.key || index;
+        if (group.listType) {
+          const List = group.listType === "number" ? "ol" : "ul";
+          return <List key={key}>{group.items.map(renderListItem)}</List>;
         }
-        return <div key={block._key}>{renderBlock(block)}</div>;
+        const { block } = group;
+        if (block._type === "imageWithAlt") {
+          return <div key={key}>{renderImage(block)}</div>;
+        }
+        return <div key={key}>{renderBlock(block)}</div>;
       })}
     </div>
   );

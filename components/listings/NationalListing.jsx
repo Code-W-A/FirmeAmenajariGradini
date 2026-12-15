@@ -1,7 +1,6 @@
 import CountyDirectory from "./CountyDirectory";
 import SliderStyle from "@/components/listing-style/slider-style";
 import CompanyPagination from "@/components/common/listing/CompanyPagination";
-import { filtrareOferte } from "@/utils/commonUtils";
 import JsonLd, { BreadcrumbsJsonLd } from "@/components/common/JsonLd";
 import { buildItemListLd } from "@/utils/schemaOrg";
 import { canonicalUrl } from "@/utils/siteUrl";
@@ -12,7 +11,6 @@ import {
 import {
   getCounties,
   getCities,
-  getPublishedCompanies,
   getPublishedCompaniesPage,
   getPublishedCompanyCount,
   getServiceCategories,
@@ -24,7 +22,7 @@ export const NATIONAL_LISTING_H1 =
 const DESCRIPTION =
   "Cauti un partener de incredere pentru gradina ta rezidentiala sau comerciala? Vezi firmele de amenajari spatii verzi din toata Romania.";
 
-export async function loadNationalListing({ page = 1, searchKey } = {}) {
+export async function loadNationalListing({ page = 1 } = {}) {
   const [judete, categorii, localitati, total] = await Promise.all([
     getCounties(),
     getServiceCategories(),
@@ -32,12 +30,7 @@ export async function loadNationalListing({ page = 1, searchKey } = {}) {
     getPublishedCompanyCount(),
   ]);
   const pageCount = companyPageCount(total);
-  const firme = searchKey
-    ? await filtrareOferte(
-        await getPublishedCompanies({ limit: 10000 }),
-        searchKey
-      )
-    : await getPublishedCompaniesPage({ page, pageSize: COMPANY_PAGE_SIZE });
+  const firme = await getPublishedCompaniesPage({ page, pageSize: COMPANY_PAGE_SIZE });
 
   return { judete, categorii, localitati, firme, pageCount, total };
 }
@@ -48,6 +41,11 @@ export function NationalListing({
   path = "/amenajari-gradini",
   h1Title = NATIONAL_LISTING_H1,
 }) {
+  const breadcrumbs = [
+    { name: "Acasa", path: "/" },
+    { name: "Amenajari gradini", path: "/amenajari-gradini" },
+    ...(page > 1 ? [{ name: `Pagina ${page}`, path }] : []),
+  ];
   const webPageLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -60,13 +58,7 @@ export function NationalListing({
     <>
       <JsonLd data={webPageLd} />
       <JsonLd data={buildItemListLd(data.firme)} />
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          { name: "Amenajari gradini", path: "/amenajari-gradini" },
-          ...(page > 1 ? [{ name: `Pagina ${page}`, path }] : []),
-        ]}
-      />
+      <BreadcrumbsJsonLd items={breadcrumbs} />
       <SliderStyle
         judete={data.judete}
         categorii={data.categorii}
@@ -75,6 +67,8 @@ export function NationalListing({
         renderMode="listing"
         relatedNavigation={page === 1 ? <CountyDirectory counties={data.judete} /> : null}
         h1Title={h1Title}
+        breadcrumbs={breadcrumbs}
+        searchable
         pagination={
           <CompanyPagination page={page} pageCount={data.pageCount} />
         }

@@ -19,6 +19,7 @@ import CallToAction from "@/components/common/CallToAction";
 import BreadCrumb from "@/components/common/BreadCrumb";
 import PortableContent from "@/components/sanity/PortableContent";
 import InternalLinksSection from "@/components/common/InternalLinksSection";
+import SearchableCompanies from "@/components/listings/SearchableCompanies";
 
 import { notFound } from "next/navigation";
 
@@ -36,12 +37,29 @@ const index = async ({
   landingRoutes = [],
   pagination = null,
   relatedNavigation = null,
+  breadcrumbs,
+  searchable = false, // national listing: ?slug= is filtered in the browser
+  searchForm = null, // listing mode: search form under the page banner
 }) => {
   const pageH1 =
     h1Title ||
     "Firme de proiectare, amenajare si intretinere spatii verzi";
   const mode = renderMode || (typeof params === "string" ? "detail" : "home");
   const hideHero = mode !== "home";
+  const listing = (
+    <>
+      <div className="row">
+        <FeaturedItem params={params} firme={firme} renderMode={mode} />
+      </div>
+      {pagination ? (
+        <div className="row">
+          <div className="col-lg-12 mt20">
+            <div className="mbp_pagination">{pagination}</div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
   // if (!data.firme) {
   //   notFound();
   // }
@@ -54,7 +72,21 @@ const index = async ({
       {/* <!--  Mobile Menu --> */}
       <MobileMenu />
 
-      {hideHero && mode !== "detail" && <BreadCrumbBanner title={pageH1} />}
+      {hideHero && mode !== "detail" && (
+        <BreadCrumbBanner title={pageH1} breadcrumbs={breadcrumbs} />
+      )}
+
+      {searchForm && mode !== "detail" && (
+        <section className="pt30 pb0">
+          <div className="container">{searchForm}</div>
+        </section>
+      )}
+
+      {mode === "detail" && (
+        <div className="container pt20">
+          <BreadCrumb items={breadcrumbs} />
+        </div>
+      )}
 
       {/* <!-- 6th Home Design --> */}
       {!hideHero && (
@@ -75,7 +107,7 @@ const index = async ({
             <div className="row posr">
               <div className="col-lg-12">
                 <div className="home_content listing slider_style pt30">
-                  <BreadCrumb csName={"color-white"} />
+                  <BreadCrumb items={breadcrumbs} csName="color-white" />
                   <div className="home-text home6 text-center">
                     <h1 className="fz40 color-white">{pageH1}</h1>
                   </div>
@@ -130,23 +162,11 @@ const index = async ({
         <div className="container">
           <div className="row pt30">
             <div className="col-md-12 col-lg-12">
-              <div className="row">
-                <FeaturedItem
-                  params={params}
-                  firme={firme}
-                  searchParams={searchParams}
-                  renderMode={mode}
-                />
-              </div>
-              {/* End .row */}
-
-              {pagination ? (
-                <div className="row">
-                  <div className="col-lg-12 mt20">
-                    <div className="mbp_pagination">{pagination}</div>
-                  </div>
-                </div>
-              ) : null}
+              {searchable ? (
+                <SearchableCompanies>{listing}</SearchableCompanies>
+              ) : (
+                listing
+              )}
 
               {/* End .row */}
             </div>

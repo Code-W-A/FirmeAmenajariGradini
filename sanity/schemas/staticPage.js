@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { slugOptions, slugValidation } from "./slugField";
 
 export const staticPage = defineType({
   name: "staticPage",
@@ -16,8 +17,8 @@ export const staticPage = defineType({
       title: "Slug",
       type: "slug",
       description: "Fara slash. Ex: despre-noi, contact, politica-cookie",
-      options: { source: "title", maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      options: slugOptions("title"),
+      validation: slugValidation(),
     }),
     defineField({
       name: "published",

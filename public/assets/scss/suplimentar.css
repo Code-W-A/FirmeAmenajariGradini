@@ -510,3 +510,9 @@
 .text-upper-letters {
   text-transform: capitalize;
 }
+
+/* Pages framed by SiteShell have no breadcrumb banner: keep content clear of
+   the fixed header (same offset as .inner_page_breadcrumb). */
+.site-shell-main {
+  margin-top: 88px;
+}

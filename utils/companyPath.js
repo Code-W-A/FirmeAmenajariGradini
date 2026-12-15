@@ -1,4 +1,4 @@
-import { slugify, slugifyFirma } from "./slugify";
+import { slugify } from "./slugify";
 
 function normalizeLocalitateSlug(localitateSlug, localitate) {
   const fromReference = slugify(localitateSlug || "");
@@ -10,20 +10,13 @@ function normalizeLocalitateSlug(localitateSlug, localitate) {
   return "localitate-necunoscuta";
 }
 
-function normalizeCompanySlug(slug, company) {
-  const fromField = slugify(slug || "");
-  if (fromField) return fromField;
-
-  const fromFallback = slugifyFirma(company);
-  if (fromFallback) return fromFallback;
-
-  return "";
-}
-
+// Company pages are looked up by slug only (getCompanyBySlug resolves the
+// normalized form), so a company without a usable slug has no URL: a slug
+// derived from its name would never resolve.
 export function buildCompanyPath(company) {
   if (!company) return null;
 
-  const companySlug = normalizeCompanySlug(company.slug, company);
+  const companySlug = slugify(company.slug || "");
   if (!companySlug) return null;
 
   const localitateSlug = normalizeLocalitateSlug(

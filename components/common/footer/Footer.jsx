@@ -2,10 +2,12 @@ import Link from "next/link";
 import Social from "./Social";
 import SubscribeForm from "./SubscribeForm";
 import LinkInstitutii from "./LinkInstitutii";
-import Ca from "./LinkInstitutii";
 import Image from "next/image";
 import Button from "../CommonButton";
 import CautaFirmaInput from "../cauta-firma-input/CautaFirmaInput";
+
+// Public contact address; the email line and button render only when it is set.
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
 
 const Footer = () => {
   return (
@@ -14,32 +16,27 @@ const Footer = () => {
         <div className="footer_about_widget">
           <Image
             src="/assets/categorii/amenajari-gradini-si-spatii-verzi.svg" // Calea relativă la directorul public
-            alt="Tooth Icon" // Adaugă un text alternativ pentru accesibilitate
+            alt=""
             width={50} // Specifică lățimea dorită
             height={50} // Specifică înălțimea dorită
           />
           <p>
-            Suntem convinsi ca atentia la detalii face diferenta, aspect ce ne-a
-            permis sa impresionam constant partenerii cu amenajari peisagistice
-            impecabile, durabile si sustenabile. Toti membrii echipei Eco Garden
-            Construct sunt selectati riguros pe baza pasiunii pentru detalii si
-            estetica, oferind clientilor servicii de cea mai inalta calitate,
-            realizate cu profesionalism si dedicare, pentru a raspunde pe deplin
-            nevoilor si cerintelor specifice fiecaruia.
+            FirmeAmenajariGradina.ro este directorul national al firmelor de
+            proiectare, amenajare si intretinere a gradinilor si spatiilor
+            verzi. Cauta specialisti dupa judet si localitate si contacteaza-i
+            direct.
           </p>
-          <div className="mt20">
-            <p className="fz20 txt-color-third">
-              <i className="fa fa-envelope-o mr10"></i>
-              <strong>Email</strong> -{" "}
-              <a href="mailto:contact@domain.ro" className="email-class">
-                contact@domain.ro
-              </a>
-            </p>
-            <p className="fz20 txt-color-third">
-              <i className="fa fa-map-marker mr10"></i>
-              <strong>Ne poti gasi pe</strong> - ....
-            </p>
-          </div>
+          {CONTACT_EMAIL && (
+            <div className="mt20">
+              <p className="fz20 txt-color-third">
+                <i className="fa fa-envelope-o mr10"></i>
+                <strong>Email</strong> -{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="email-class">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
+          )}
 
           <div className="mt20">
             <p className="fz20 txt-color-third">
@@ -47,16 +44,18 @@ const Footer = () => {
               contact
             </p>
             <div className="d-flex flex-column flex-sm-row justify-content-start gap-3 w-100 mb-10 mt10">
-              <Button
-                className="btnGeneralFooter"
-                style={{
-                  minWidth: "calc(30% - 10px)",
-                  maxWidth: "calc(60% - 10px)",
-                }}
-                navigare={"mailto:contact@domain.ro"}
-              >
-                <i className="fa fa-envelope mr7"></i> E-mail
-              </Button>
+              {CONTACT_EMAIL && (
+                <Button
+                  className="btnGeneralFooter"
+                  style={{
+                    minWidth: "calc(30% - 10px)",
+                    maxWidth: "calc(60% - 10px)",
+                  }}
+                  navigare={`mailto:${CONTACT_EMAIL}`}
+                >
+                  <i className="fa fa-envelope mr7"></i> E-mail
+                </Button>
+              )}
               <Button
                 className="btnSecondary btnGeneralFooter"
                 style={{
@@ -125,7 +124,7 @@ const Footer = () => {
         </div>
         <div className="copyright-widget mb25">
           <p>
-            &copy; {new Date().getFullYear()} by <span>titlu</span>. Toate
+            &copy; {new Date().getFullYear()} FirmeAmenajariGradina.ro. Toate
             drepturile rezervate.
           </p>
         </div>

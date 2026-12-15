@@ -4,6 +4,11 @@ import StaticPageContent from "@/components/sanity/StaticPageContent";
 import { getStaticPageBySlug } from "@/lib/sanity/queries";
 import { getStaticPageMetadata } from "@/lib/sanity/staticPage";
 
+const BREADCRUMBS = [
+  { name: "Acasa", path: "/" },
+  { name: "Politica de confidentialitate", path: "/politica-confidentialitate" },
+];
+
 const fallbackMetadata = {
   title: "Politica de confidentialitate",
   description:
@@ -18,16 +23,8 @@ const index = async () => {
   const page = await getStaticPageBySlug("politica-confidentialitate");
   return (
     <>
-      <BreadcrumbsJsonLd
-        items={[
-          { name: "Acasa", path: "/" },
-          {
-            name: "Politica de confidentialitate",
-            path: "/politica-confidentialitate",
-          },
-        ]}
-      />
-      {page?.hasBodyText ? <StaticPageContent page={page} /> : <LegalPageFallback title="Politica de confidențialitate" />}
+      <BreadcrumbsJsonLd items={BREADCRUMBS} />
+      {page?.hasBodyText ? <StaticPageContent page={page} breadcrumbs={BREADCRUMBS} /> : <LegalPageFallback breadcrumbs={BREADCRUMBS} title="Politica de confidențialitate" />}
     </>
   );
 };

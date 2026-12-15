@@ -43,7 +43,7 @@ const Header = () => {
             src="/assets/logo.png"
             alt="header-logo2.png"
           /> */}
-          <span>Firme Amenjari Gradini</span>
+          <span>Firme Amenajari Gradini</span>
         </Link>
         {/* site logo brand */}
 
