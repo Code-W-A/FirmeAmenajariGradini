@@ -118,6 +118,29 @@ export function GooglePlacesAddressInput(props) {
     }
   };
 
+  const saveManualAddress = () => {
+    if (currentCoordinates) {
+      setStatusMessage(
+        "Șterge mai întâi adresa veche sau selectează o sugestie pentru a actualiza coordonatele.",
+      );
+      return;
+    }
+
+    const address = query.trim();
+    if (!address || address === value) return;
+    onChange(set(address));
+    setQuery(address);
+    setStatusMessage("Adresa a fost salvată fără coordonate.");
+  };
+
+  const addressInput = (
+    <TextInput
+      value={query}
+      onChange={(event) => setQuery(event.currentTarget.value)}
+      placeholder="Ex: Strada, numar, localitate"
+    />
+  );
+
   const debugError = loadError?.message || authError;
   const debugHint = (() => {
     const message = String(debugError || "").toLowerCase();
@@ -142,8 +165,8 @@ export function GooglePlacesAddressInput(props) {
       <Card tone="transparent" border padding={3} radius={2}>
         <Stack space={3}>
           <Text size={1}>
-            Introdu adresa si selecteaza o sugestie. Coordonatele se salveaza
-            automat.
+            Selectează o sugestie pentru a salva și coordonatele sau salvează
+            adresa introdusă manual.
           </Text>
 
           {!apiKey ? (
@@ -161,20 +184,24 @@ export function GooglePlacesAddressInput(props) {
             </Stack>
           ) : !isLoaded ? (
             <Text size={1}>Se incarca Google Places...</Text>
-          ) : (
+          ) : null}
+
+          {apiKey && isLoaded && !debugError ? (
             <Autocomplete
               onLoad={setAutocomplete}
               onPlaceChanged={handlePlaceChanged}
             >
-              <TextInput
-                value={query}
-                onChange={(event) => setQuery(event.currentTarget.value)}
-                placeholder="Ex: Strada, numar, localitate"
-              />
+              {addressInput}
             </Autocomplete>
-          )}
+          ) : addressInput}
 
           <Flex gap={2} align="center" justify="space-between">
+            <Button
+              mode="ghost"
+              text="Salvează adresa introdusă"
+              disabled={!query.trim() || query.trim() === value}
+              onClick={saveManualAddress}
+            />
             <Button
               mode="ghost"
               text="Sterge adresa"

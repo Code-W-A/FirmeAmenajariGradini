@@ -1,5 +1,5 @@
 import PortableContent from "@/components/sanity/PortableContent";
-import DOMPurify from "isomorphic-dompurify";
+import sanitize from "sanitize-html";
 
 const ALLOWED_TAGS = [
   "p",
@@ -18,26 +18,25 @@ const ALLOWED_TAGS = [
   "blockquote",
 ];
 
-const ALLOWED_ATTR = ["href", "title", "target", "rel"];
-
-function enforceLinkRel(html) {
-  return html
-    .replace(/<a\b(?![^>]*\brel=)/gi, '<a rel="nofollow noopener noreferrer"')
-    .replace(/<a\b(?![^>]*\btarget=)/gi, '<a target="_blank"');
-}
-
 function sanitizeHtml(value) {
   if (typeof value !== "string" || !value.trim()) return "";
 
-  const sanitized = DOMPurify.sanitize(value, {
-    ALLOWED_TAGS,
-    ALLOWED_ATTR,
-    ALLOW_DATA_ATTR: false,
-    FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form", "input"],
-    FORBID_ATTR: ["style"],
+  return sanitize(value, {
+    allowedTags: ALLOWED_TAGS,
+    allowedAttributes: { a: ["href", "title", "target", "rel"] },
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    nonTextTags: [...sanitize.defaults.nonTextTags, "iframe", "object", "form"],
+    transformTags: {
+      a: (tagName, attributes) => ({
+        tagName,
+        attribs: {
+          ...attributes,
+          target: attributes.target || "_blank",
+          rel: "nofollow noopener noreferrer",
+        },
+      }),
+    },
   });
-
-  return enforceLinkRel(sanitized);
 }
 
 const DescriptionsText = ({ firma }) => {
