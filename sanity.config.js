@@ -1,5 +1,6 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { inboxDocumentOptions } from "./sanity/inbox";
 import { schemaTypes } from "./sanity/schemas";
 import { deskStructure } from "./sanity/structure";
 
@@ -21,4 +22,5 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
+  document: inboxDocumentOptions,
 });

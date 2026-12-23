@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/setup.mjs --test \"tests/*.test.mjs\"",
     "seed:locations": "node scripts/seed-locations-sanity.mjs",
     "seed:locations:write": "node scripts/seed-locations-sanity.mjs --write"
   },
@@ -27,6 +28,7 @@
     "firebase": "^10.8.0",
     "next": "^14.2.35",
     "next-sanity": "^8.5.5",
+    "nodemailer": "^10.6.7",
     "photoswipe": "^5.4.2",
     "react": "18.2.0",
     "react-chartjs-2": "^5.2.0",

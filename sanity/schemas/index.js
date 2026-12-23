@@ -15,6 +15,7 @@ import { redirect } from "./redirect";
 import { serviceCategory } from "./serviceCategory";
 import { siteSettings } from "./siteSettings";
 import { staticPage } from "./staticPage";
+import { contactMessage, registrationRequest } from "./submissions";
 
 export const schemaTypes = [
   seo,
@@ -32,4 +33,6 @@ export const schemaTypes = [
   article,
   staticPage,
   redirect,
+  contactMessage,
+  registrationRequest,
 ];

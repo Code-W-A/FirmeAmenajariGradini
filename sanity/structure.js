@@ -1,3 +1,5 @@
+import { inboxListItems } from "./inbox";
+
 export const deskStructure = (S) =>
   S.list()
     .title("Firme Amenajari Gradini")
@@ -10,6 +12,8 @@ export const deskStructure = (S) =>
             .documentId("siteSettings")
             .title("Setari site")
         ),
+      S.divider(),
+      ...inboxListItems(S),
       S.divider(),
       S.documentTypeListItem("company").title("Firme"),
       S.documentTypeListItem("county").title("Judete"),
