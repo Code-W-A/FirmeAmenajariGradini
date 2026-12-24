@@ -1,7 +1,4 @@
 import ContactWithAgent from "../../components/common/agent-view/ContactWithAgent";
-import Categorie from "../../components/common/listing/Categorie";
-import FeaturedListings from "../../components/common/listing/FeaturedListings";
-import FeatureProperties from "../../components/common/listing/FeatureProperties";
 
 const SidebarListings = ({ firma }) => {
   return (

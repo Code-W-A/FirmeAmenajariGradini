@@ -2,8 +2,6 @@ import Image from "next/image";
 import CopyrightFooter from "../../components/common/footer/CopyrightFooter";
 import Footer from "../../components/common/footer/Footer";
 import MobileMenu from "../../components/common/header/MobileMenu";
-import PopupSignInUp from "../../components/common/PopupSignInUp";
-import BreadCrumb2 from "./BreadCrumb2";
 import SidebarListings from "./SidebarListings";
 import TabDetailsContent from "./TabDetailsContent";
 import ListingGallery from "./ListingGallery";
@@ -15,9 +13,6 @@ const index = ({ firma }) => {
 
       {/* <!--  Mobile Menu --> */}
       {/* <MobileMenu /> */}
-
-      {/* <!-- Modal --> */}
-      {/* <PopupSignInUp /> */}
 
       {/* <!-- Agent Single Grid View --> */}
       <section className="our-agent-single bgc-f7 pb30-991 pt0 md-mt0">

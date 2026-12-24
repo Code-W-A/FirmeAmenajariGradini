@@ -23,7 +23,7 @@ const purgecss = [
         /^(show|showing|hiding|fade|collapse|collapsing|active|disabled)$/,
         /^alert-/,
       ],
-      deep: [/^slick/, /^pswp/, /^ql-/, /^modal-video/],
+      deep: [/^pswp/, /^ql-/],
       greedy: [
         /^(modal|offcanvas|dropdown|tooltip|popover|carousel|bs-)/,
         /stricky/,

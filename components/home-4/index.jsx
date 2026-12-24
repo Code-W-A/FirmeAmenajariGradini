@@ -1,16 +1,10 @@
 import CountyDirectory from "@/components/listings/CountyDirectory";
 import Blogs from "../common/Blogs";
-import GlobalHeroFilter from "../common/GlobalHeroFilter";
 import MobileMenu from "../common/header/MobileMenu";
-import FeaturedProperties from "./FeaturedProperties";
-import FindProperties from "./FindProperties";
 import Header from "./Header";
-import HeroSlider from "./HeroSlider";
 import LookingItem from "./LookingItem";
-import Team from "./Team";
 import CopyrightFooter from "../common/footer/CopyrightFooter";
 import Footer from "../common/footer/Footer";
-import PopupSignInUp from "../common/PopupSignInUp";
 import PasiDeUrmat from "./PasiDeUrmat";
 import Image from "next/image";
 import Map from "../map/Map";
@@ -31,21 +25,9 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
       {/* <!--  Mobile Menu --> */}
       <MobileMenu />
 
-      {/* <!-- Modal --> */}
-      {/* <PopupSignInUp /> */}
-
       {/* <!-- 4th Home Slider --> */}
       <section className="pt0 pb0">
         <div className="home-four">
-          {/* <div className="container-fluid p0">
-          <div className="main-banner-wrapper">
-            <div className="arrow-style-2 banner-style-one">
-              <HeroSlider />
-            </div>
-          </div>
-        </div> */}
-          {/* End .container-fluid */}
-
           <div className="container home_iconbox_container">
             <div className="row posr mb25">
               <div className="col-lg-12">

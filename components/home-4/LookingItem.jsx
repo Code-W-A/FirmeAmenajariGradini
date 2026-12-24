@@ -1,5 +1,4 @@
 import Image from "next/image";
-import find from "../../data/find";
 
 const categorii = [
   {

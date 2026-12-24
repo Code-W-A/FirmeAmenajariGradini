@@ -1,15 +1,10 @@
-@import "slick-carousel/slick/slick.css";
-@import "slick-carousel/slick/slick-theme.css";
-@import "./components/custom-slick";
 @import "./main.css";
 @import "./menu.css";
 @import "./suplimentar.css";
 @import "./megadropdown.css";
 @import "./ace-responsive-menu.css";
-@import "./components/input-range-slider";
 @import "./components/custom_theme.scss";
 @import "./responsive.css";
-@import "react-modal-video/scss/modal-video.scss";
 
 .parent-menu-active > .pro-inner-item > .pro-item-content {
   color: var(--color-primary) !important;

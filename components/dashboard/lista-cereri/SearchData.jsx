@@ -1,6 +1,5 @@
 "use client";
 
-import { jd } from "@/data/judete";
 import { uploadJudete } from "@/utils/firestoreUtils";
 
 const SearchData = () => {
@@ -66,7 +65,6 @@ const SearchData = () => {
                 <span>
                   <span className="flaticon-garbage"></span>
                 </span>
-                {/* <button onClick={() => uploadJudete(jd)}></button> */}
               </li>
             </ul>
           </td>

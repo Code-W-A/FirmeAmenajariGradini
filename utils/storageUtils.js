@@ -6,7 +6,6 @@ import {
   uploadBytes,
   updateMetadata, // Import this module
 } from "firebase/storage";
-import { getBlobFromUri } from "./getBlobFromUri";
 import imageCompression from "browser-image-compression";
 // import { writeImg } from "./realtimeUtils";
 

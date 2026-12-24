@@ -4,11 +4,7 @@ import BreadCrumb from "@/components/common/BreadCrumb";
 import Header from "../../common/header/dashboard/Header";
 import SidebarMenu from "../../common/header/dashboard/SidebarMenu";
 import MobileMenu from "../../common/header/MobileMenu";
-import Activities from "./Activities";
-import AllStatistics from "./AllStatistics";
-import StatisticsChart from "./StatisticsChart";
 import React from "react";
-// import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 
 const index = () => {

@@ -2,21 +2,12 @@ import ListSearchJudete from "../common/ListSearchJudete";
 import EditorialSection from "@/components/sanity/EditorialSection";
 import CopyrightFooter from "../common/footer/CopyrightFooter";
 import Footer from "../common/footer/Footer";
-import GlobalHeroFilter from "../common/GlobalHeroFilter";
 import Header from "../common/header/DefaultHeader";
 import MobileMenu from "../common/header/MobileMenu";
-import FilterTopBar from "../common/listing/FilterTopBar";
-import GridListButton from "../common/listing/GridListButton";
-import ShowFilter from "../common/listing/ShowFilter";
-import SidebarListing3 from "../common/listing/SidebarListing3";
-import PopupSignInUp from "../common/PopupSignInUp";
 import BreadCrumb from "@/components/common/BreadCrumb";
-// import FeaturedItem from "./JudetFirmaItem";
 import HeroSlider from "./HeroSlider";
 import Image from "next/image";
 import CallToAction from "../common/CallToAction";
-import SidebarListing from "../common/listing/SidebarListing";
-import BreadCrumbBanner from "./BreadCrumbBanner";
 import FirmaItem from "./FirmaItem";
 import InternalLinksSection from "@/components/common/InternalLinksSection";
 import SearchableCompanies from "@/components/listings/SearchableCompanies";
@@ -45,11 +36,6 @@ const index = async ({
 
       {/* <!--  Mobile Menu --> */}
       <MobileMenu />
-
-      {/* <!-- Modal --> */}
-      {/* <PopupSignInUp /> */}
-
-      {/* {<BreadCrumbBanner />} */}
 
       {/* <!-- 6th Home Design --> */}
       <section className="home-listing-slider hight-fx p0">
@@ -109,12 +95,6 @@ const index = async ({
                 </div>
               </SearchableCompanies>
             </div>
-            {/* End  .col */}
-            {/* <div className="col-md-4 col-lg-4">
-              <div className="sidebar-listing-wrapper">
-                <SidebarListing localitati={localitati} judet={judet} />
-              </div>
-            </div> */}
             {/* End  .col */}
           </div>
           {/* End .row */}

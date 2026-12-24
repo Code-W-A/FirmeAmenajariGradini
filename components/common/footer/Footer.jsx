@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Social from "./Social";
-import SubscribeForm from "./SubscribeForm";
 import LinkInstitutii from "./LinkInstitutii";
 import Image from "next/image";
 import Button from "../CommonButton";

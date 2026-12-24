@@ -1,4 +1,3 @@
-// import ScrollToTop from "@/components/common/ScrollTop";
 import "../public/assets/scss/index.scss";
 import localFont from "next/font/local";
 import CookieBanner from "@/components/Cookies/CookieBanner";
@@ -7,7 +6,6 @@ import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import JsonLd from "@/components/common/JsonLd";
 import { buildOrganizationLd } from "@/utils/schemaOrg";
-// import { AuthProvider } from "@/context/AuthContext";
 // import { LoadScript } from "@react-google-maps/api";
 
 const defaultMetadata = {
@@ -144,13 +142,10 @@ export default function RootLayout({ children }) {
           googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
           libraries={libraries}
         > */}
-        {/* <AuthProvider> */}
         <JsonLd data={organizationLd} />
         <CookieBanner gaId={process.env.NEXT_PUBLIC_GA_ID} />
         {children}
-        {/* </AuthProvider> */}
         {/* </LoadScript> */}
-        {/* <ScrollToTop /> */}
       </body>
     </html>
   );

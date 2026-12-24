@@ -1,9 +1,4 @@
-import Team from "../agent-view/agent-v2/Team";
-import Comments from "../blog-details/Comments";
-import Ratings from "../blog-details/Ratings";
-import ReviewBox from "../blog-details/ReviewBox";
 import DescriptionsText from "./DescriptionsText";
-import Listings from "./Listings";
 
 const TabDetailsContent = ({ firma }) => {
   return (

@@ -9,7 +9,6 @@ import {
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { handleLogout } from "@/utils/authUtils";
-// import { useAuth } from "@/context/AuthContext";
 import React, { useEffect, useState } from "react";
 import CommonLoader from "../../CommonLoader";
 import { authentication } from "@/firebase";

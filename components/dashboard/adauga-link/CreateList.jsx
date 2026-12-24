@@ -1,4 +1,3 @@
-import ArticleEditor from "./QuillForm";
 
 const CreateList = ({ handleInputChange, formValues }) => {
   return (

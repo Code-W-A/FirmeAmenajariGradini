@@ -14,7 +14,6 @@ import {
 import { authentication } from "../firebase";
 import { FirebaseError } from "firebase/app";
 
-import { deleteUserData } from "./deleteFirebaseData";
 import { emailWithoutSpace } from "./strintText";
 
 const auth = authentication;

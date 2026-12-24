@@ -289,7 +289,6 @@ Zone relevante:
 - `components/agency-details/ListingGallery.jsx`
 - `utils/firestoreUtils.js`
 - `utils/storageUtils.js`
-- `utils/localProjectlUtils.js`
 - alte fisiere gasite prin `rg "console\\.log"`
 
 De ce conteaza:

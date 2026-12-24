@@ -1,5 +1,4 @@
 import Link from "next/link";
-import blogs from "../../data/blogs";
 import Image from "next/image";
 import PostDate from "@/components/common/PostDate";
 const FALLBACK_IMAGE = "/assets/categorii/amenajari-gradini-si-spatii-verzi.svg";

@@ -4,9 +4,7 @@ import CopyrightFooter from "../common/footer/CopyrightFooter";
 import Footer from "../common/footer/Footer";
 import Header from "../common/header/DefaultHeader";
 import MobileMenu from "../common/header/MobileMenu";
-import AddressSidebar from "./AddressSidebar";
 import BreadCrumbBanner from "./BreadCrumbBanner";
-import Form from "./Form";
 import SidebarListings from "./SidebarListings";
 
 const index = ({ hasEditorialHeading, editorial = null, breadcrumbs }) => {

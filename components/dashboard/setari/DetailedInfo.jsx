@@ -1,4 +1,3 @@
-import CheckBoxFilter from "../../common/CheckBoxFilter";
 
 const DetailedInfo = () => {
   return (
