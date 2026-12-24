@@ -24,11 +24,11 @@ const OurMission = () => {
       <div className="pr30 col-lg-8 col-xl-7 order-2 order-md-1 mt-sm-0 mt-3">
         <div className="about_content">
           <p className="large">
-            FirmeAmenajariGradina.ro este un director national cu firme de
+            FirmeAmenajariGradini.ro este un director national cu firme de
             proiectare, amenajare si intretinere a gradinilor si spatiilor
             verzi, organizat pe judete si localitati.
           </p>
-          <h2>Ce gasesti pe FirmeAmenajariGradina.ro?</h2>
+          <h2>Ce gasesti pe FirmeAmenajariGradini.ro?</h2>
           <p>
             Peisagisti si firme specializate in gazon, sisteme de irigatii,
             plante ornamentale, alei, terase si intretinerea spatiilor verzi,

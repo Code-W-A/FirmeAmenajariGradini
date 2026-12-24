@@ -1,6 +1,6 @@
 import RelatedPost from "@/components/blog-details/RelatedPost";
+import ShareLinks from "@/components/blog-details/ShareLinks";
 import Footer from "@/components/common/footer/Footer";
-import Social from "@/components/common/footer/Social";
 import Header from "@/components/common/header/DefaultHeader";
 import MobileMenu from "@/components/common/header/MobileMenu";
 import Image from "next/image";
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
       url: canonical,
       publishedTime: publishedTime || undefined,
       modifiedTime: modifiedTime || undefined,
-      authors: [blog?.author || "FirmeAmenajariGradina.ro"],
+      authors: [blog?.author || "FirmeAmenajariGradini.ro"],
       images: image?.finalUri
         ? [
             {
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical,
     },
-    authors: [{ name: blog?.author || "FirmeAmenajariGradina.ro" }],
+    authors: [{ name: blog?.author || "FirmeAmenajariGradini.ro" }],
     robots: blog?.seo?.noIndex ? { index: false, follow: true } : undefined,
   };
 }
@@ -93,7 +93,8 @@ const BlogDetailsDynamic = async ({ params }) => {
     { name: "Blog", path: "/blog" },
     { name: blog?.siteName || "Articol", path: `/blog/${params.id}` },
   ];
-  const articleLd = buildArticleLd(blog, null, seoCanonical(`/blog/${params.id}`, blog.seo));
+  const articleUrl = seoCanonical(`/blog/${params.id}`, blog.seo);
+  const articleLd = buildArticleLd(blog, null, articleUrl);
   const internalLinks = createInternalLinks(
     [
       linksFromLandingPages(landingPages, 4),
@@ -155,7 +156,7 @@ const BlogDetailsDynamic = async ({ params }) => {
                     <li>
                       <p>Distribuire</p>
                     </li>
-                    <Social />
+                    <ShareLinks url={articleUrl} title={blog?.siteName} />
                   </ul>
                   {/* End .blog_post_share */}
                 </div>

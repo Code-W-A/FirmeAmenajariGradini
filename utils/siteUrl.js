@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://www.firmeamenajarigradina.ro";
+const DEFAULT_SITE_URL = "https://www.firmeamenajarigradini.ro";
 
 export const SITE_URL = new URL(
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_URL
@@ -7,8 +7,8 @@ export const SITE_URL = new URL(
 const siteHostname = new URL(SITE_URL).hostname;
 const publicHostname = siteHostname.replace(/^www\./, "");
 const productionHostnames = new Set([
-  "firmeamenajarigradina.ro",
-  "www.firmeamenajarigradina.ro",
+  "firmeamenajarigradini.ro",
+  "www.firmeamenajarigradini.ro",
   publicHostname,
   `www.${publicHostname}`,
 ]);

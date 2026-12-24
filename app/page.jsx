@@ -26,7 +26,7 @@ export default async function Home() {
   const webPageLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "FirmeAmenajariGradina.ro",
+    name: "FirmeAmenajariGradini.ro",
     url: canonicalUrl("/"),
     description:
       "Director national cu firme de amenajari gradini, peisagisti si servicii de intretinere spatii verzi.",

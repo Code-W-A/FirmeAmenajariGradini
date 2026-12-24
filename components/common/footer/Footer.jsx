@@ -21,7 +21,7 @@ const Footer = () => {
             height={50} // Specifică înălțimea dorită
           />
           <p>
-            FirmeAmenajariGradina.ro este directorul national al firmelor de
+            FirmeAmenajariGradini.ro este directorul national al firmelor de
             proiectare, amenajare si intretinere a gradinilor si spatiilor
             verzi. Cauta specialisti dupa judet si localitate si contacteaza-i
             direct.
@@ -124,7 +124,7 @@ const Footer = () => {
         </div>
         <div className="copyright-widget mb25">
           <p>
-            &copy; {new Date().getFullYear()} FirmeAmenajariGradina.ro. Toate
+            &copy; {new Date().getFullYear()} FirmeAmenajariGradini.ro. Toate
             drepturile rezervate.
           </p>
         </div>

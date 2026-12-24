@@ -60,13 +60,11 @@ export async function generateMetadata({ params }) {
 
   const title =
     firma.metaTitle ||
-    [firma.siteName, firma.localitate, firma.judet]
-      .filter(Boolean)
-      .join(" - ");
+    `${firma.siteName} – amenajări grădini ${firma.localitate || firma.judet || ""}`.trim();
   const description =
     firma.metaDescription ||
     firma.shortDescription ||
-    "Vezi detalii, contact si servicii pe FirmeAmenajariGradina.ro.";
+    "Vezi detalii, contact si servicii pe FirmeAmenajariGradini.ro.";
   const image = firma?.imagini?.imgs?.[0] || firma?.logo;
 
   return {

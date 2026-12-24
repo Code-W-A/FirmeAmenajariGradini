@@ -13,7 +13,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Despre noi",
   description:
-    "Afla mai multe despre FirmeAmenajariGradina.ro – directorul national de firme de amenajari gradini si spatii verzi.",
+    "Afla mai multe despre FirmeAmenajariGradini.ro – directorul national de firme de amenajari gradini si spatii verzi.",
 };
 
 export async function generateMetadata() {
@@ -26,9 +26,9 @@ const index = async () => {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     url: canonicalUrl("/despre-noi"),
-    name: "Despre FirmeAmenajariGradina.ro",
+    name: "Despre FirmeAmenajariGradini.ro",
     description:
-      "Afla mai multe despre FirmeAmenajariGradina.ro – directorul national de firme de amenajari gradini si spatii verzi.",
+      "Afla mai multe despre FirmeAmenajariGradini.ro – directorul national de firme de amenajari gradini si spatii verzi.",
   };
 
   return (

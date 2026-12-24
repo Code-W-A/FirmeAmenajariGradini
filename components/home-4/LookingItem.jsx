@@ -16,19 +16,19 @@ const categorii = [
   },
   {
     id: 3,
-    iconPath: "/assets/categorii/intretinere-gradini-si-spatii-verzi.svg",
+    iconPath: "/assets/categorii/intretinere-gradini-si-spatii-verzi.webp",
     siteName: "Intretinere gradini si spatii verzi",
     altName: "Intretinere Gradini",
   },
   {
     id: 4,
-    iconPath: "/assets/categorii/furnizare-si-montaj-sisteme-de-irigatii.svg",
+    iconPath: "/assets/categorii/furnizare-si-montaj-sisteme-de-irigatii.webp",
     siteName: "Furnizare si montaj sisteme de irigatii",
     altName: "Sisteme de irigatii",
   },
   {
     id: 5,
-    iconPath: "/assets/categorii/comercializare-plante-ornamentale.svg",
+    iconPath: "/assets/categorii/comercializare-plante-ornamentale.webp",
     siteName: "Comercializare plante ornamentale",
     altName: "Plante ornamentale",
   },

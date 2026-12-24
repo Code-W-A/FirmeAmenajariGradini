@@ -13,7 +13,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Contact",
   description:
-    "Contacteaza echipa FirmeAmenajariGradina.ro pentru intrebari, colaborari sau inscrierea unei firme de amenajari gradini in director.",
+    "Contacteaza echipa FirmeAmenajariGradini.ro pentru intrebari, colaborari sau inscrierea unei firme de amenajari gradini in director.",
 };
 
 export async function generateMetadata() {
@@ -26,9 +26,9 @@ const index = async () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     url: canonicalUrl("/contact"),
-    name: "Contact – FirmeAmenajariGradina.ro",
+    name: "Contact – FirmeAmenajariGradini.ro",
     description:
-      "Contacteaza echipa FirmeAmenajariGradina.ro pentru intrebari, colaborari sau inscrierea unei firme de amenajari gradini in director.",
+      "Contacteaza echipa FirmeAmenajariGradini.ro pentru intrebari, colaborari sau inscrierea unei firme de amenajari gradini in director.",
   };
 
   return (

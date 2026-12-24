@@ -34,7 +34,7 @@ export const article = defineType({
       name: "author",
       title: "Autor",
       type: "string",
-      initialValue: "FirmeAmenajariGradina.ro",
+      initialValue: "FirmeAmenajariGradini.ro",
     }),
     defineField({
       name: "category",

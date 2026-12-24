@@ -42,7 +42,7 @@ const CallToAction = ({ className }) => {
           <div className="col-lg-6 d-flex justify-content-start align-items-center">
             <div>
               <Image
-                src="/assets/images/callcustomers.svg"
+                src="/assets/images/callcustomers.webp"
                 alt=""
                 width={400} // Poti regla dimensiunea dacă este necesar
                 height={400}

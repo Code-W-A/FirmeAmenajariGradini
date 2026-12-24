@@ -20,6 +20,8 @@ import {
 
 export const revalidate = 60; // revalidate at most every minute , hour at 3600
 
+const countyTitle = (name) => `Amenajări grădini ${name} – firme și peisagiști`;
+
 export async function generateStaticParams() {
   return await getCountySlugs();
 }
@@ -27,7 +29,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const county = await getCountyBySlug(params.id);
   const judetParam = county?.name || params.id;
-  const title = `Specialisti in peisagistica si gradinarit ${judetParam}`;
+  const title = countyTitle(judetParam);
   const description =
     county?.seo?.metaDescription ||
     `Firme serioase de amenajari gradini si spatii verzi din judetul ${judetParam}. Vezi peisagistii recomandati si cere oferta acum.`;
@@ -83,7 +85,7 @@ const index = async ({ params }) => {
   const webPageLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `Specialisti in peisagistica si gradinarit ${judetParam}`,
+    name: county.seo?.metaTitle || countyTitle(judetParam),
     description: `Firme serioase de amenajari gradini si spatii verzi din judetul ${judetParam}.`,
     url: seoCanonical(`/judet/${params.id}`, county.seo),
   };

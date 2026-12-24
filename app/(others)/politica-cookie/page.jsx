@@ -12,7 +12,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Politica de cookie",
   description:
-    "Politica de utilizare a fisierelor cookie pe FirmeAmenajariGradina.ro.",
+    "Politica de utilizare a fisierelor cookie pe FirmeAmenajariGradini.ro.",
 };
 
 export async function generateMetadata() {

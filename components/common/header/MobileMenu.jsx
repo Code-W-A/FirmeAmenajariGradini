@@ -19,7 +19,7 @@ const MobileMenu = () => {
                 height={45}
                 className="nav_logo_img contain mt20"
                 src="/assets/categorii/amenajari-gradini-si-spatii-verzi.svg"
-                alt="FirmeAmenajariGradina.ro"
+                alt="FirmeAmenajariGradini.ro"
               />
               {/* <span className="mt20">Portal</span> */}
             </div>

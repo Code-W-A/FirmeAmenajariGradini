@@ -1,4 +1,4 @@
-const TITLE_SUFFIX = " | FirmeAmenajariGradina.ro";
+const TITLE_SUFFIX = " | FirmeAmenajariGradini.ro";
 const TITLE_MAX = 60;
 
 export function pageTitle(title) {

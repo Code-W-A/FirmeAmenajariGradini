@@ -60,7 +60,7 @@ export function buildOrganizationLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "FirmeAmenajariGradina.ro",
+    name: "FirmeAmenajariGradini.ro",
     url: canonicalUrl("/"),
     logo: {
       "@type": "ImageObject",
@@ -248,10 +248,10 @@ export function buildArticleLd(article, _siteUrl, pagePath) {
     dateModified: dateModified || undefined,
     author: article.author
       ? { "@type": "Person", name: article.author }
-      : { "@type": "Organization", name: "FirmeAmenajariGradina.ro", url: canonicalUrl("/") },
+      : { "@type": "Organization", name: "FirmeAmenajariGradini.ro", url: canonicalUrl("/") },
     publisher: {
       "@type": "Organization",
-      name: "FirmeAmenajariGradina.ro",
+      name: "FirmeAmenajariGradini.ro",
       logo: {
         "@type": "ImageObject",
         url: canonicalUrl("/android-chrome-512x512.png"),

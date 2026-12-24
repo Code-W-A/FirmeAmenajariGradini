@@ -13,7 +13,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Cum functioneaza portalul",
   description:
-    "Afla cum gasesti rapid o firma de amenajari gradini pe FirmeAmenajariGradina.ro si cum soliciti o oferta personalizata.",
+    "Afla cum gasesti rapid o firma de amenajari gradini pe FirmeAmenajariGradini.ro si cum soliciti o oferta personalizata.",
 };
 
 export async function generateMetadata() {
@@ -28,7 +28,7 @@ const index = async () => {
     url: canonicalUrl("/cum-functioneaza"),
     name: "Cum functioneaza portalul",
     description:
-      "Afla cum gasesti rapid o firma de amenajari gradini pe FirmeAmenajariGradina.ro si cum soliciti o oferta personalizata.",
+      "Afla cum gasesti rapid o firma de amenajari gradini pe FirmeAmenajariGradini.ro si cum soliciti o oferta personalizata.",
   };
 
   return (

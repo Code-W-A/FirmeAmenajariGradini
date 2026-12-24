@@ -12,7 +12,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Politica de confidentialitate",
   description:
-    "Cum prelucram datele utilizatorilor portalului FirmeAmenajariGradina.ro.",
+    "Cum prelucram datele utilizatorilor portalului FirmeAmenajariGradini.ro.",
 };
 
 export async function generateMetadata() {

@@ -12,7 +12,7 @@ const BREADCRUMBS = [
 const fallbackMetadata = {
   title: "Termeni si conditii",
   description:
-    "Termenii si conditiile de utilizare a portalului FirmeAmenajariGradina.ro.",
+    "Termenii si conditiile de utilizare a portalului FirmeAmenajariGradini.ro.",
 };
 
 export async function generateMetadata() {

@@ -1,6 +1,6 @@
 # SEO Technical Checklist
 
-Portal: FirmeAmenajariGradina.ro  
+Portal: FirmeAmenajariGradini.ro  
 Scop: imbunatatiri tehnice SEO pentru un director local cu firme, judete, landing pages locale si articole.
 
 ## Prioritate mare
@@ -9,7 +9,7 @@ Scop: imbunatatiri tehnice SEO pentru un director local cu firme, judete, landin
 
 Ce trebuie corectat:
 
-- Sitemap-ul trebuie sa foloseasca mereu host-ul canonic: `https://www.firmeamenajarigradina.ro`.
+- Sitemap-ul trebuie sa foloseasca mereu host-ul canonic: `https://www.firmeamenajarigradini.ro`.
 - Trebuie incluse toate paginile publice indexabile:
   - homepage
   - pagini statice
@@ -151,7 +151,7 @@ Reduce linkurile inutile crawl-uite de Google si imbunatateste accesibilitatea.
 Ce trebuie corectat:
 
 - Toate canonical-urile trebuie sa fie absolute sau rezolvate corect prin `metadataBase`.
-- Host-ul trebuie sa fie mereu acelasi: `https://www.firmeamenajarigradina.ro`.
+- Host-ul trebuie sa fie mereu acelasi: `https://www.firmeamenajarigradini.ro`.
 - `og:url`, breadcrumbs JSON-LD si sitemap trebuie sa fie aliniate cu canonical-ul.
 
 Fisiere relevante:
@@ -326,8 +326,8 @@ Reduce riscul de expunere a secretelor si previne configurari gresite in build.
 
 Dupa fiecare deploy SEO relevant, verifica:
 
-- `https://www.firmeamenajarigradina.ro/robots.txt`
-- `https://www.firmeamenajarigradina.ro/sitemap.xml`
+- `https://www.firmeamenajarigradini.ro/robots.txt`
+- `https://www.firmeamenajarigradini.ro/sitemap.xml`
 - canonical pe homepage
 - canonical pe `/amenajari-gradini`
 - canonical pe o pagina de firma
@@ -339,9 +339,9 @@ Dupa fiecare deploy SEO relevant, verifica:
 Comenzi utile:
 
 ```bash
-curl -L -sS https://www.firmeamenajarigradina.ro/sitemap.xml
-curl -L -sS https://www.firmeamenajarigradina.ro/robots.txt
-curl -L -sS https://www.firmeamenajarigradina.ro/ | rg "canonical|application/ld\\+json|localhost"
+curl -L -sS https://www.firmeamenajarigradini.ro/sitemap.xml
+curl -L -sS https://www.firmeamenajarigradini.ro/robots.txt
+curl -L -sS https://www.firmeamenajarigradini.ro/ | rg "canonical|application/ld\\+json|localhost"
 ```
 
 ## Ordine recomandata de implementare

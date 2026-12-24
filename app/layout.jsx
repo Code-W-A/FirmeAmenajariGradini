@@ -15,11 +15,11 @@ const defaultMetadata = {
   title: {
     default:
       "Firme Amenajari Gradini si Spatii Verzi | Peisagisti Romania",
-    template: "%s | FirmeAmenajariGradina.ro",
+    template: "%s | FirmeAmenajariGradini.ro",
   },
   description:
     "Director national cu firme de amenajari gradini, peisagisti si servicii de intretinere spatii verzi. Gaseste specialisti din orasul tau.",
-  applicationName: "FirmeAmenajariGradina.ro",
+  applicationName: "FirmeAmenajariGradini.ro",
   keywords: [
     "amenajari gradini",
     "peisagisti",
@@ -28,16 +28,16 @@ const defaultMetadata = {
     "proiectare gradini",
     "intretinere spatii verzi",
   ],
-  authors: [{ name: "FirmeAmenajariGradina.ro" }],
-  creator: "FirmeAmenajariGradina.ro",
-  publisher: "FirmeAmenajariGradina.ro",
+  authors: [{ name: "FirmeAmenajariGradini.ro" }],
+  creator: "FirmeAmenajariGradini.ro",
+  publisher: "FirmeAmenajariGradini.ro",
   referrer: "origin-when-cross-origin",
   metadataBase: new URL(canonicalUrl("/")),
   openGraph: {
     type: "website",
     locale: "ro_RO",
     url: canonicalUrl("/"),
-    siteName: "FirmeAmenajariGradina.ro",
+    siteName: "FirmeAmenajariGradini.ro",
     title:
       "Firme Amenajari Gradini si Spatii Verzi | Peisagisti Romania",
     description:

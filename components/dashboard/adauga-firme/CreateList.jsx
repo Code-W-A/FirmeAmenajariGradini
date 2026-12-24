@@ -151,7 +151,7 @@ const CreateList = ({
             )}
           </div>
           <small className="text-muted">
-            URL public: firmeamenajarigradina.ro/firme-amenajari-gradini/
+            URL public: firmeamenajarigradini.ro/firme-amenajari-gradini/
             {formValues.localitate
               ? `${slugify(formValues.localitate)}/`
               : "(localitate)/"}

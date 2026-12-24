@@ -92,7 +92,7 @@ const index = async ({ params }) => {
     description:
       page?.seo?.metaDescription ||
       page?.intro ||
-      "Lista firmelor locale listate pe FirmeAmenajariGradina.ro.",
+      "Lista firmelor locale listate pe FirmeAmenajariGradini.ro.",
   };
 
   const itemListLd = buildItemListLd(firme);

@@ -9,7 +9,7 @@ export const siteSettings = defineType({
       name: "title",
       title: "Nume site",
       type: "string",
-      initialValue: "FirmeAmenajariGradina.ro",
+      initialValue: "FirmeAmenajariGradini.ro",
       validation: (Rule) => Rule.required(),
     }),
     defineField({

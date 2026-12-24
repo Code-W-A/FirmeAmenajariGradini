@@ -50,7 +50,7 @@ const RelatedPost = ({ articole = [] }) => {
                   className="fp_pdate float-end text-thm mr10"
                   href={`/blog/${item.slug}`}
                 >
-                  Citește mai mullt <span className="flaticon-next ml10" />
+                  Citește mai mult <span className="flaticon-next ml10" />
                 </Link>
               </div>
             </div>
