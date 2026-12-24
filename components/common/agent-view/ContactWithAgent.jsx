@@ -4,6 +4,7 @@ import { telHref } from "@/utils/phone";
 import { submitForm } from "@/utils/submitForm";
 import React, { useState } from "react";
 import { AlertModal } from "../AlertModal";
+import PrivacyNote from "../forms/PrivacyNote";
 import { useSpamGuard } from "../forms/SpamGuard";
 import {
   lengthProps,
@@ -167,6 +168,11 @@ const ContactWithAgent = ({ firma }) => {
                       {sending ? "Se trimite..." : "Trimite"}
                     </button>
                   </div>
+                  <PrivacyNote>
+                    {hasCompany
+                      ? "Datele tale ajung la noi și la firma aleasă, doar ca să primești răspuns."
+                      : "Folosim datele tale doar ca să îți răspundem."}
+                  </PrivacyNote>
                 </li>
               </ul>
             </form>

@@ -17,7 +17,7 @@ import Image from "next/image";
 import Button from "@/components/common/CommonButton";
 import CallToAction from "@/components/common/CallToAction";
 import BreadCrumb from "@/components/common/BreadCrumb";
-import PortableContent from "@/components/sanity/PortableContent";
+import EditorialSection from "@/components/sanity/EditorialSection";
 import InternalLinksSection from "@/components/common/InternalLinksSection";
 import SearchableCompanies from "@/components/listings/SearchableCompanies";
 
@@ -127,41 +127,14 @@ const index = async ({
         </section>
       )}
 
-      {landingPage && (
-        <section className="blog_post_container bgc-f7 pb30">
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-10 offset-lg-1">
-                {landingPage.intro && (
-                  <p className="fz18 txt-color-third">{landingPage.intro}</p>
-                )}
-                <PortableContent value={landingPage.content} />
-                {Array.isArray(landingPage.faq) && landingPage.faq.length > 0 && (
-                  <div className="mt30">
-                    <h2>Intrebari frecvente</h2>
-                    {landingPage.faq.map((item) => (
-                      <div key={item._key || item.question} className="mb15">
-                        <h3 className="fz20">{item.question}</h3>
-                        <p>{item.answer}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {landingPage && (
-        <InternalLinksSection title="Pagini utile" links={internalLinks} />
-      )}
-
       {/* <!-- Listing Grid View --> */}
       <section className="our-listing bgc-primary pb60-991 md-mt0 categorii-container-section">
         <div className="container">
           <div className="row pt30">
             <div className="col-md-12 col-lg-12">
+              {landingPage?.intro && (
+                <p className="fz18 txt-color mb30">{landingPage.intro}</p>
+              )}
               {searchable ? (
                 <SearchableCompanies>{listing}</SearchableCompanies>
               ) : (
@@ -176,9 +149,9 @@ const index = async ({
         </div>
       </section>
 
-      {!landingPage && internalLinks?.length > 0 && (
-        <InternalLinksSection title="Pagini utile" links={internalLinks} />
-      )}
+      <EditorialSection content={landingPage?.content} faq={landingPage?.faq} />
+
+      <InternalLinksSection title="Pagini utile" links={internalLinks} />
 
       {/* <!-- Start Call to Action --> */}
 

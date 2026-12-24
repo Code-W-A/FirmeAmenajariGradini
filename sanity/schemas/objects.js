@@ -146,6 +146,12 @@ export const portableContent = defineType({
                 name: "href",
                 title: "URL",
                 type: "url",
+                description: "Ex: https://exemplu.ro sau /contact",
+                validation: (Rule) =>
+                  Rule.uri({
+                    allowRelative: true,
+                    scheme: ["http", "https", "mailto", "tel"],
+                  }),
               }),
             ],
           },

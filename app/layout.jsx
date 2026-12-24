@@ -1,13 +1,12 @@
 // import ScrollToTop from "@/components/common/ScrollTop";
 import "../public/assets/scss/index.scss";
 import localFont from "next/font/local";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import CookieBanner from "@/components/Cookies/CookieBanner";
 import { getSiteSettings } from "@/lib/sanity/queries";
 import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import JsonLd from "@/components/common/JsonLd";
 import { buildOrganizationLd } from "@/utils/schemaOrg";
-// import CookieBanner from "@/components/Cookies/CookieBanner";
 // import { AuthProvider } from "@/context/AuthContext";
 // import { LoadScript } from "@react-google-maps/api";
 
@@ -135,14 +134,6 @@ export default function RootLayout({ children }) {
     <html lang="ro">
       <head>
         <link
-          rel="preconnect"
-          href="https://firebasestorage.googleapis.com"
-        />
-        <link
-          rel="dns-prefetch"
-          href="https://firebasestorage.googleapis.com"
-        />
-        <link
           rel="apple-touch-icon"
           sizes="180x180"
           href="/apple-touch-icon.png"
@@ -155,13 +146,11 @@ export default function RootLayout({ children }) {
         > */}
         {/* <AuthProvider> */}
         <JsonLd data={organizationLd} />
+        <CookieBanner gaId={process.env.NEXT_PUBLIC_GA_ID} />
         {children}
         {/* </AuthProvider> */}
         {/* </LoadScript> */}
         {/* <ScrollToTop /> */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
       </body>
     </html>
   );

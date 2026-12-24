@@ -23,7 +23,7 @@ const PropertyHeader = ({ firma }) => {
           <div className="d-flex flex-column justify-content-center align-items-center">
             <h1 className="m-0 fw-bold fz20">{firma?.siteName}</h1>
             {(firma?.categorie || firma?.localitate) && (
-              <p className="m-0 fz14 txt-color-third">
+              <p className="m-0 fz14 txt-color">
                 {firma?.categorie}
                 {firma?.categorie && firma?.localitate ? " in " : ""}
                 {firma?.localitate}

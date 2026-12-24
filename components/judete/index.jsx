@@ -1,5 +1,5 @@
 import ListSearchJudete from "../common/ListSearchJudete";
-import PortableContent from "@/components/sanity/PortableContent";
+import EditorialSection from "@/components/sanity/EditorialSection";
 import CopyrightFooter from "../common/footer/CopyrightFooter";
 import Footer from "../common/footer/Footer";
 import GlobalHeroFilter from "../common/GlobalHeroFilter";
@@ -44,7 +44,7 @@ const index = async ({
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      {/* <MobileMenu /> */}
+      <MobileMenu />
 
       {/* <!-- Modal --> */}
       {/* <PopupSignInUp /> */}
@@ -121,26 +121,16 @@ const index = async ({
         </div>
       </section>
 
-      {(data.county.intro || data.county.content?.length || data.county.faq?.length) && (
-        <section className="container py-4">
-          <h2>Amenajări de grădini în {judet}</h2>
-          {data.county.intro && <p>{data.county.intro}</p>}
-          <PortableContent value={data.county.content} />
-          {data.county.faq?.filter(({ question, answer }) => question && answer).map(
-            ({ _key, question, answer }) => (
-              <div key={_key || question}>
-                <h3>{question}</h3>
-                <p>{answer}</p>
-              </div>
-            )
-          )}
-        </section>
-      )}
+      <EditorialSection content={data.county.content} faq={data.county.faq}>
+        {data.county.intro && (
+          <>
+            <h2>Amenajări de grădini în {judet}</h2>
+            <p>{data.county.intro}</p>
+          </>
+        )}
+      </EditorialSection>
 
-      <InternalLinksSection
-        title={`Pagini locale in ${capitalizeFirstLetter(judet || "")}`}
-        links={internalLinks}
-      />
+      <InternalLinksSection title="Servicii în județ" links={internalLinks} />
 
       {/* <!-- Start Call to Action --> */}
 

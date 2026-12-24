@@ -96,7 +96,7 @@ export default function PortableContent({ value, className = "" }) {
   if (!Array.isArray(value) || value.length === 0) return null;
 
   return (
-    <div className={className}>
+    <div className={`rich-text ${className}`}>
       {groupBlocks(value).map((group, index) => {
         const key = group.key || index;
         if (group.listType) {

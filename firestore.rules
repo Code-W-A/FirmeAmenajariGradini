@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The site owner's account: it has the custom claim "admin" in Firebase Auth.
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Shown on the public site.
+    match /Articole/{id} { allow read; }
+    match /Categorii/{id} { allow read; }
+    match /Firme/{id} { allow read; }
+    match /Imagini/{id} { allow read; }
+    match /Judete/{id} { allow read; }
+    match /Links/{id} { allow read; }
+    match /Pagini/{id} { allow read; }
+    match /{path=**}/Localitati/{id} { allow read; }
+
+    // Sent by visitors (lib/firebase/serverFirestore.js). Anyone can add one,
+    // only the owner can read, change or delete them.
+    function isSubmission(id, fields) {
+      return request.resource.data.documentId == id
+        && request.resource.data.keys().hasOnly(
+          fields.concat(['documentId', 'id', 'firstUploadDate', 'firstUploadTime']));
+    }
+    match /Mesaje/{id} {
+      allow create: if isSubmission(id, ['name', 'phone', 'email', 'message',
+        'emailFirma', 'firmaSlug', 'firmaNume']);
+    }
+    match /Cereri/{id} {
+      allow create: if isSubmission(id, ['judet', 'localitate', 'nume', 'numeFirma',
+        'telefon', 'email', 'descriereFirma']);
+    }
+    match /Acorduri/{id} {
+      allow create: if isSubmission(id, ['scopuri', 'versiune']);
+    }
+  }
+}

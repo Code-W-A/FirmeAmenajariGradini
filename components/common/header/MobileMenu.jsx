@@ -37,7 +37,7 @@ const MobileMenu = () => {
               >
                 <button
                   type="button"
-                  className="border-0 bg-transparent p-0"
+                  className="menu-toggle"
                   aria-controls="offcanvasMenu"
                   aria-expanded={isOpen}
                   aria-label="Deschide meniul"
@@ -56,7 +56,7 @@ const MobileMenu = () => {
           className={`offcanvas offcanvas-end${isOpen ? " show" : ""}`}
           tabIndex="-1"
           id="offcanvasMenu"
-          aria-labelledby="offcanvasMenuLabel"
+          aria-label="Meniu"
           aria-modal={isOpen}
           role="dialog"
           style={{ visibility: isOpen ? "visible" : "hidden" }}

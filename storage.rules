@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Images of the public site. Only the site owner's account can change them.
+    match /{file=**} {
+      allow get;
+      allow read, write: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}

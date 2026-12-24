@@ -1,4 +1,8 @@
-const SearchData = ({ mesaje }) => {
+"use client";
+
+import PrivateList from "../PrivateList";
+
+const Table = ({ mesaje }) => {
   return (
     <table className="table">
       <thead className="thead-light">
@@ -77,5 +81,11 @@ const SearchData = ({ mesaje }) => {
     </table>
   );
 };
+
+const SearchData = () => (
+  <PrivateList collection="Mesaje">
+    {(mesaje) => <Table mesaje={mesaje} />}
+  </PrivateList>
+);
 
 export default SearchData;

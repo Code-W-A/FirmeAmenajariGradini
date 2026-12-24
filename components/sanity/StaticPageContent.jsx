@@ -16,7 +16,7 @@ export default function StaticPageContent({ page, withLayout = true, breadcrumbs
               {withLayout && <BreadCrumb items={breadcrumbs} />}
               <h1>{page.h1 || page.title}</h1>
               {page.intro && <p className="fz18">{page.intro}</p>}
-              <PortableContent value={page.content} />
+              <PortableContent value={page.content} className="long-text" />
             </div>
           </div>
         </div>

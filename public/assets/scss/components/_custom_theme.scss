@@ -208,6 +208,234 @@ ul {
   padding-left: 0;
 }
 
+// Button that opens the phone menu: three bars, large enough for a finger.
+.mobile-menu .menu-toggle {
+  position: absolute;
+  top: 18px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 50px;
+  height: 50px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+
+  span,
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: #484848;
+  }
+  &::before {
+    width: 15px;
+  }
+  &::after {
+    width: 20px;
+  }
+}
+
+#offcanvasMenu nav {
+  margin-bottom: 20px;
+
+  li:not(:last-child) {
+    border-bottom: 1px solid rgba(173, 173, 173, 0.2);
+  }
+  a {
+    display: block;
+    padding: 12px 35px;
+  }
+  .inactive-mobile-menu {
+    color: #333;
+  }
+}
+
+// Cookie choices: fixed to the bottom, so they never move the page, and under
+// the phone menu and the dialogs.
+.cookie-banner {
+  position: fixed;
+  inset: auto 0 16px;
+  z-index: 1030;
+  max-width: 560px;
+  max-height: calc(100vh - 32px);
+  margin: 0 auto;
+  padding: 20px 24px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #fff;
+  color: #484848;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+
+  p {
+    margin-bottom: 14px;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  a {
+    color: var(--btn-third);
+    text-decoration: underline !important;
+  }
+  summary {
+    width: fit-content;
+    margin-top: 12px;
+    cursor: pointer;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--btn-third);
+  }
+  form button {
+    margin-top: 8px;
+  }
+  @media (max-width: 575px) {
+    inset: auto 0 0;
+    max-height: 100vh;
+    padding: 16px;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+  }
+}
+// "Refuz" and "Accept" look the same on purpose.
+.cookie-banner-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cookie-banner button,
+.map-consent button {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 25px;
+  background: var(--btn-third);
+  color: #fff;
+  font-weight: 700;
+}
+.cookie-banner,
+.map-consent,
+.footer_qlink_widget {
+  button:focus-visible {
+    outline: 3px solid #f5b400;
+    outline-offset: 2px;
+  }
+}
+.footer_qlink_widget li button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  line-height: 2.429;
+  transition: all 0.3s ease;
+}
+.footer_qlink_widget li:hover button {
+  padding-left: 8px;
+}
+.privacy-note {
+  margin-top: 12px;
+  color: #484848;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.privacy-note a {
+  text-decoration: underline !important;
+}
+
+// Texts written in Sanity. The theme takes the markers off every list and the
+// line under every link.
+.rich-text {
+  ul,
+  ol {
+    margin-bottom: 20px;
+    padding-left: 22px;
+    color: #484848;
+    font-size: 14px;
+    line-height: 1.714;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+  a {
+    text-decoration: underline !important;
+  }
+}
+
+// The rows in these sections are wider than the page.
+.home-listing-slider,
+.our-hot-offer {
+  overflow-x: clip;
+}
+
+// Long texts: local and county pages, policies.
+.long-text {
+  h2 {
+    margin: 30px 0 15px;
+    font-size: 24px;
+  }
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 18px;
+  }
+  p,
+  ul,
+  ol {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+.editorial {
+  padding: 0 0 20px;
+
+  // The useful links continue the text.
+  + .blog_post_container {
+    margin-top: 0;
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+}
+
+// The Google map of a company, or the question that stands in its place.
+#map-container {
+  height: 500px;
+
+  &.map-consent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    min-height: 220px;
+    padding: 24px;
+    background: var(--bg-primary);
+    text-align: center;
+  }
+}
+
 // sidebar menu
 .offcanvas {
   max-width: 300px;
@@ -930,6 +1158,10 @@ textarea.form-control {
 // breadcrumb
 .style2 .breadcrumb-item.active {
   color: var(--color-primary) !important;
+}
+.inner_page_breadcrumb .breadcrumb-item a,
+.inner_page_breadcrumb .breadcrumb-item.active {
+  text-transform: none;
 }
 .breadcrumb_title {
   margin-bottom: 0;

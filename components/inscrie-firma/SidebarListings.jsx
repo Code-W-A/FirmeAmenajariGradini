@@ -1,3 +1,4 @@
+import PrivacyNote from "@/components/common/forms/PrivacyNote";
 import ContactWithAgent from "./ContactWithAgent";
 
 const SidebarListings = ({ firma }) => {
@@ -9,12 +10,10 @@ const SidebarListings = ({ firma }) => {
           <p className="fz20 ml5">
             Înscrie firma ta de amenajări grădini în director ca să poată fi găsită de clienții din zona ta.
           </p>
-          <p className="fz20 ml5">
-            Acest formular colecteaza numele, telefonul si e-mailul tau pentru a
-            te putea informa in legatura cu oferta solicitata. Prin trimiterea
-            acestuia, esti de acord cu conditiile impuse in raport cu Politica
-            de Confidentialitate.
-          </p>
+          <PrivacyNote className="fz20 ml5">
+            Folosim datele din formular doar ca să verificăm firma și să te
+            contactăm despre înscriere.
+          </PrivacyNote>
           <ContactWithAgent firma={firma} />
         </div>
       </div>

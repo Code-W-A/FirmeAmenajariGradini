@@ -5,6 +5,7 @@ import LinkInstitutii from "./LinkInstitutii";
 import Image from "next/image";
 import Button from "../CommonButton";
 import CautaFirmaInput from "../cauta-firma-input/CautaFirmaInput";
+import CookieSettingsButton from "@/components/Cookies/CookieSettingsButton";
 
 // Public contact address; the email line and button render only when it is set.
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
@@ -84,6 +85,9 @@ const Footer = () => {
             </li>
             <li>
               <Link href="/politica-cookie">Politica de cookie</Link>
+            </li>
+            <li>
+              <CookieSettingsButton />
             </li>
             <li>
               <Link href="/politica-confidentialitate">

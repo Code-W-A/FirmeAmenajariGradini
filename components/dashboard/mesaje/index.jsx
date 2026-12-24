@@ -4,10 +4,8 @@ import SidebarMenu from "../../common/header/dashboard/SidebarMenu";
 import MobileMenu from "../../common/header/MobileMenu";
 import SearchData from "../mesaje/SearchData";
 import SearchBox from "./SearchBox";
-import { handleGetFirestore } from "@/utils/firestoreUtils";
 
-const index = async () => {
-  const mesaje = await handleGetFirestore("Mesaje");
+const index = () => {
   return (
     <>
       {/* <!-- Main Header Nav --> */}
@@ -77,7 +75,7 @@ const index = async () => {
                     <div className="col-lg-12">
                       <div className="savesearched_table">
                         <div className="table-responsive mt0">
-                          <SearchData mesaje={mesaje} />
+                          <SearchData />
                         </div>
                       </div>
                       {/* End .packages_table */}

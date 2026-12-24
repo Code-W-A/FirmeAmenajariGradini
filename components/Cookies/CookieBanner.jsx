@@ -1,57 +1,117 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { setCookie, hasCookie } from "cookies-next";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { PURPOSES } from "@/lib/consent";
+import { isPrivatePath } from "@/utils/reservedPaths";
+import {
+  allowAnalytics,
+  onCookieSettings,
+  saveConsent,
+  storeProof,
+  useConsent,
+} from "./consent";
 
-const CookieConsentModal = ({ onClose }) => {
-  const [showConsent, setShowConsent] = useState(false);
+// Asks before the site uses Google Analytics and Google Maps, and loads
+// Analytics only after a yes. "Setări cookie" in the footer opens it again.
+const CookieBanner = ({ gaId }) => {
+  const isPrivate = isPrivatePath(usePathname());
+  const consent = useConsent();
+  const statistics = consent.allows("statistici");
+  const [reopened, setReopened] = useState(false);
+  const panel = useRef(null);
+  const openedFrom = useRef(null);
 
   useEffect(() => {
-    if (!hasCookie("localConsent")) {
-      setShowConsent(true);
-    }
-  }, []);
+    if (gaId && consent.known) allowAnalytics(gaId, statistics);
+  }, [gaId, consent.known, statistics]);
 
-  const acceptCookies = () => {
-    setCookie("localConsent", "true", { maxAge: 60 * 60 * 24 * 365 });
-    setShowConsent(false);
-    if (onClose) onClose();
+  useEffect(() => {
+    if (consent.needsProof) storeProof();
+  }, [consent.needsProof]);
+
+  useEffect(
+    () =>
+      onCookieSettings(() => {
+        openedFrom.current = document.activeElement;
+        setReopened(true);
+      }),
+    []
+  );
+
+  useEffect(() => {
+    if (reopened) panel.current?.focus();
+  }, [reopened]);
+
+  if (isPrivate || !consent.known) return null;
+
+  const choose = (purposes) => {
+    saveConsent(purposes);
+    if (!reopened) return;
+    setReopened(false);
+    openedFrom.current?.focus();
   };
-
-  const rejectCookies = () => {
-    setCookie("localConsent", "false", { maxAge: 60 * 60 * 24 * 365 });
-    setShowConsent(false);
-    if (onClose) onClose();
-  };
-
-  if (!showConsent) return null;
 
   return (
-    <div className="fixed-bottom custom-alert p-4 bg-light shadow">
-      <div className="d-flex justify-content-between align-items-center">
-        <div className="me-3">
-          <p className="mb-0">
-            This website uses cookies to enhance your browsing experience,
-            analyze site traffic, and serve better user experiences. By
-            continuing to use this site, you consent to our use of cookies.
-            Learn more in our{" "}
-            <a href="/cookies" className="text-decoration-underline">
-              cookie policy
-            </a>
-            .
+    <>
+      {gaId && statistics && <GoogleAnalytics gaId={gaId} />}
+      {(reopened || !consent.answered) && (
+        <section
+          ref={panel}
+          className="cookie-banner"
+          aria-label="Setări cookie"
+          tabIndex={-1}
+        >
+          <p>
+            Cu acordul tău folosim Google Analytics, ca să vedem ce pagini sunt
+            utile, și Google Maps, ca să arătăm harta firmelor. Site-ul merge și
+            fără ele. Îți poți schimba alegerea oricând din „Setări cookie”, în
+            josul paginii. Detalii în{" "}
+            <Link href="/politica-cookie">Politica de cookie-uri</Link>.
           </p>
-        </div>
-        <div className="d-flex gap-2">
-          <button className="btn btn-primary" onClick={acceptCookies}>
-            Accept all 🍪
-          </button>
-          <button className="btn btn-secondary" onClick={rejectCookies}>
-            Reject all
-          </button>
-        </div>
-      </div>
-    </div>
+          <div className="cookie-banner-choices">
+            <button type="button" onClick={() => choose([])}>
+              Refuz
+            </button>
+            <button type="button" onClick={() => choose(PURPOSES)}>
+              Accept
+            </button>
+          </div>
+          <details open={reopened}>
+            <summary>Alege separat</summary>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                choose(new FormData(event.currentTarget).getAll("scop"));
+              }}
+            >
+              <label>
+                <input
+                  type="checkbox"
+                  name="scop"
+                  value="statistici"
+                  defaultChecked={statistics}
+                />
+                Statistici (Google Analytics)
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  name="scop"
+                  value="harti"
+                  defaultChecked={consent.allows("harti")}
+                />
+                Hărți (Google Maps)
+              </label>
+              <button type="submit">Salvează alegerea</button>
+            </form>
+          </details>
+        </section>
+      )}
+    </>
   );
 };
 
-export default CookieConsentModal;
+export default CookieBanner;
