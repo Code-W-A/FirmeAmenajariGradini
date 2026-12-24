@@ -189,15 +189,37 @@ test("the email fails: the visitor is confirmed and the Studio shows it", async 
 });
 
 for (const name of Object.keys(MAIL_SETTINGS)) {
-  test(`without ${name} the forms keep using Firebase only`, async () => {
+  test(`without ${name}: stored in Sanity, marked as not emailed`, async () => {
     delete process.env[name];
-    const mesaj = await submit(postMesaj, { ...MESAJ, firmaSlug: FIRMA.slug });
-    const cerere = await submit(postCerere, CERERE);
-    assert.deepEqual([mesaj.status, cerere.status], [201, 201]);
-    assertOnlyInFirestore();
+    const results = [
+      await submit(postMesaj, { ...MESAJ, firmaSlug: FIRMA.slug }),
+      await submit(postCerere, CERERE),
+    ];
+    assert.deepEqual(results, Array(2).fill({ status: 201, ok: true }));
+
+    const [mesaj, cerere, ...others] = outside.sanity.values();
+    assert.equal(others.length, 0);
+    assertMatchesSchema(mesaj, contactMessage);
+    assertMatchesSchema(cerere, registrationRequest);
+    assert.partialDeepStrictEqual(mesaj, { ...MESAJ, status: "new" });
+    assert.deepEqual([mesaj.emailStatus, cerere.emailStatus], ["notSet", "notSet"]);
+    // The Studio still shows which company the message has to reach.
+    assert.equal(mesaj.emailTo, FIRMA.emailUnu);
+
     assert.deepEqual(outside.emails, []);
+    assert.deepEqual(outside.firestore, []);
   });
 }
+
+test("no email settings and Sanity refuses: saved in Firestore", async () => {
+  for (const name of Object.keys(MAIL_SETTINGS)) delete process.env[name];
+  outside.sanityDown = true;
+  const mesaj = await submit(postMesaj, { ...MESAJ, firmaSlug: FIRMA.slug });
+  const cerere = await submit(postCerere, CERERE);
+  assert.deepEqual([mesaj.status, cerere.status], [201, 201]);
+  assertOnlyInFirestore();
+  assert.deepEqual(outside.emails, []);
+});
 
 test("Sanity refuses the documents: saved in Firestore, still emailed", async () => {
   outside.sanityDown = true;

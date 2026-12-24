@@ -19,6 +19,11 @@ export const EMAIL_STATUSES = [
     title: "Netrimis: lipseste adresa de email",
     note: "email netrimis",
   },
+  {
+    value: "notSet",
+    title: "Netrimis: emailul site-ului nu este configurat",
+    note: "email netrimis",
+  },
 ];
 
 const receivedAtFormat = new Intl.DateTimeFormat("ro-RO", {

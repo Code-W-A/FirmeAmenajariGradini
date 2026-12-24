@@ -37,12 +37,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 Ce trimit vizitatorii prin `/api/mesaje` și `/api/cereri` se salvează în Sanity și apare în Studio la **Mesaje** și **Cereri de inscriere** (status: nou, citit, rezolvat). Site-ul trimite apoi un email: firmei, pentru mesajele de pe pagina ei, sau adresei portalului, pentru restul.
 
-Variabile necesare:
-- `SANITY_API_WRITE_TOKEN`,
-- `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` și, dacă portul nu este 465, `SMTP_PORT`,
-- `PORTAL_MAIL_RECIPIENT`, adresa portalului.
-
-Cât timp lipsește una dintre ele, formularele se salvează doar în Firestore (`Mesaje`, `Cereri`), fără email. Tot acolo ajung dacă Sanity refuză salvarea, dar atunci emailul se trimite.
+Variabile:
+- `SANITY_API_WRITE_TOKEN`, obligatorie: fără ea, sau dacă Sanity refuză salvarea, formularele ajung în Firestore (`Mesaje`, `Cereri`) și nu apar în Studio,
+- `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `PORTAL_MAIL_RECIPIENT` (adresa portalului) și, dacă portul nu este 465, `SMTP_PORT`: necesare doar pentru email. Cât timp lipsesc, mesajele se salvează normal în Sanity, iar în Studio apare la ele „email netrimis”.
 
 Datasetul Sanity este public, deci oricine poate citi documentele al căror `_id` nu conține punct. Mesajele și cererile au date personale, așa că primesc un `_id` de forma `contactMessage.<uuid>`, care se citește doar cu token. Din același motiv, în Studio nu pot fi create sau duplicate.
 
