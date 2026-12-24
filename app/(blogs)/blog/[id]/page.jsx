@@ -36,7 +36,8 @@ export async function generateStaticParams() {
   return await getArticleSlugs();
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const blog = await getArticleBySlug(params.id);
 
   const title = blog?.metaTitle || blog?.siteName || "Articol blog";
@@ -78,7 +79,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const BlogDetailsDynamic = async ({ params }) => {
+const BlogDetailsDynamic = async props => {
+  const params = await props.params;
   const blog = await getArticleBySlug(params.id);
   if (!blog) {
     notFound();

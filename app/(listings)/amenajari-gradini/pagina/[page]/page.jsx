@@ -20,7 +20,8 @@ function pageNumber(value) {
   return Number(value);
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const page = pageNumber(params.page);
   const path = companyListPath(page || 2);
   const title = `Firme de amenajari gradini, pagina ${page || ""}`.trim();
@@ -45,7 +46,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function PaginatedNationalListing({ params }) {
+export default async function PaginatedNationalListing(props) {
+  const params = await props.params;
   const page = pageNumber(params.page);
   if (!page) notFound();
   if (page === 1) permanentRedirect("/amenajari-gradini");

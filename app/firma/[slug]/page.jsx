@@ -4,7 +4,8 @@ import { buildCompanyPath } from "@/utils/companyPath";
 
 export const revalidate = 60;
 
-export default async function LegacyFirmaPage({ params }) {
+export default async function LegacyFirmaPage(props) {
+  const params = await props.params;
   const firma = await getCompanyBySlug(params.slug);
   if (!firma) {
     notFound();

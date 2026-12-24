@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic"; // Importă funcția dynamic pentru încărcarea dinamică
-import "react-quill/dist/quill.snow.css"; // Stilurile pentru editor
+import "react-quill-new/dist/quill.snow.css"; // Stilurile pentru editor
 
 // Importă ReactQuill în mod dinamic pentru a fi utilizat doar în client
-const ReactQuill = dynamic(() => import("react-quill"), {
+const ReactQuill = dynamic(() => import("react-quill-new"), {
   ssr: false, // Dezactivează încărcarea în timpul construcției (server-side rendering)
 });
 
@@ -44,7 +44,6 @@ const ArticleEditor = (props) => {
           "strike",
           "blockquote",
           "list",
-          "bullet",
           "indent",
           "link",
           "image",

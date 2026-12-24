@@ -26,7 +26,8 @@ export async function generateStaticParams() {
   return await getCountySlugs();
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const county = await getCountyBySlug(params.id);
   const judetParam = county?.name || params.id;
   const title = countyTitle(judetParam);
@@ -61,7 +62,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const index = async ({ params }) => {
+const index = async props => {
+  const params = await props.params;
   const county = await getCountyBySlug(params.id);
   if (!county) notFound();
 

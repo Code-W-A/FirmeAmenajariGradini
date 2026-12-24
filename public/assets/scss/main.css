@@ -9,7 +9,7 @@ Tag: advanced custom search, agency, agent, business, clean, corporate, director
 
 ********/
 /* CSS Document */
-@import "~bootstrap/scss/bootstrap";
+@import "bootstrap/dist/css/bootstrap.css";
 @import url(../scss/font-awesome.min.css);
 @import url(../scss/flaticon.css);
 
@@ -14399,10 +14399,6 @@ legend span {
   z-index: 3;
 }
 
-.header_user_notif .user_notif .simplebar-offset::-webkit-scrollbar * {
-  background: transparent;
-}
-
 .header_user_notif .user_notif .simplebar-offset::-webkit-scrollbar-track {
   display: none;
 }
@@ -15725,10 +15721,7 @@ legend span {
   z-index: 3;
 }
 
-.sidebar-menu::-webkit-scrollbar * {
-  background: transparent;
-  border-radius: 6px;
-}
+
 
 .sidebar-menu::-webkit-scrollbar-track {
   background-color: #1d293e;
@@ -15955,11 +15948,6 @@ legend span {
   margin-right: 10px;
   width: 6px;
   z-index: 3;
-}
-
-.cl_skill_checkbox .content.ui_kit_checkbox::-webkit-scrollbar * {
-  background: transparent;
-  border-radius: 6px;
 }
 
 .cl_skill_checkbox .content.ui_kit_checkbox::-webkit-scrollbar-track {
@@ -17754,7 +17742,6 @@ legend span {
 }
 
 .p1 {
-  padding: 1;
 }
 
 .p10 {
@@ -19524,11 +19511,6 @@ canvas {
   margin-right: -10px;
   width: 5px;
   z-index: 3;
-}
-
-.sidebar_content_details::-webkit-scrollbar * {
-  background: transparent;
-  margin-right: -10px;
 }
 
 .sidebar_content_details::-webkit-scrollbar-track {

@@ -63,7 +63,8 @@ export async function getServerData(params) {
   }
 }
 
-const index = async ({ params }) => {
+const index = async props => {
+  const params = await props.params;
   const data = await getServerData(params);
 
   const webPageLd = {

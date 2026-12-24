@@ -131,7 +131,7 @@ const nunito = localFont({
 export default function RootLayout({ children }) {
   const organizationLd = buildOrganizationLd();
   return (
-    <html lang="ro">
+    <html lang="ro" data-scroll-behavior="smooth">
       <head>
         <link
           rel="apple-touch-icon"

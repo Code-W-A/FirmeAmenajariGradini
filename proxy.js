@@ -6,7 +6,7 @@ import {
 } from "@/lib/sanity/redirects";
 import { isSiteHostname, SITE_URL } from "@/utils/siteUrl";
 
-export async function middleware(request) {
+export async function proxy(request) {
   const { pathname, search } = request.nextUrl;
   const host = request.headers.get("host") || request.nextUrl.host;
   const hostname = host.split(":")[0];

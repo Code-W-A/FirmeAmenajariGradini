@@ -4,7 +4,7 @@
 // Classes added at runtime by libraries are safelisted below.
 // DISABLE_PURGECSS=1 builds with the full stylesheet (to compare visually).
 const purgecss = [
-  "@fullhuman/postcss-purgecss",
+  require.resolve("./postcss.purge-site.js"),
   {
     content: [
       "./app/**/*.{js,jsx,ts,tsx}",

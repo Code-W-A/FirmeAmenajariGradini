@@ -44,7 +44,8 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const firma = await getFirmaBySlug(params.slug);
   const requestedPath = `/firme-amenajari-gradini/${params.localitate}/${params.slug}`;
   const pagePath = firma ? buildCompanyPath(firma) || requestedPath : requestedPath;
@@ -90,7 +91,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const Page = async ({ params }) => {
+const Page = async props => {
+  const params = await props.params;
   const firma = await getFirmaBySlug(params.slug);
   if (!firma) {
     notFound();

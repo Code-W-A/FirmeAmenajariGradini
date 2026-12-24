@@ -31,7 +31,8 @@ export async function generateStaticParams() {
   return pages.filter((page) => page?.clinici && !isReservedSlug(page.clinici));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const page = await getLocalLandingPageBySlug(params.clinici);
   const title = page?.seo?.metaTitle || page?.h1 || page?.title || "Pagina locala";
   const description =
@@ -66,7 +67,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const index = async ({ params }) => {
+const index = async props => {
+  const params = await props.params;
   if (isReservedSlug(params.clinici)) {
     notFound();
   }

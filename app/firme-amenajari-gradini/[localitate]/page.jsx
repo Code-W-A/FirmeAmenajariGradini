@@ -7,7 +7,8 @@ export const revalidate = 60;
 // /firme-amenajari-gradini/{localitate} is the parent segment of company URLs
 // but not a page of its own: send it where those companies' breadcrumbs
 // point, the city's landing page, else its county page.
-export default async function LocalitateRedirect({ params }) {
+export default async function LocalitateRedirect(props) {
+  const params = await props.params;
   const city = await getCityBySlug(params.localitate);
   if (!city) notFound();
 
