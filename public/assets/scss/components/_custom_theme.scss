@@ -428,6 +428,11 @@ ul {
   overflow-x: clip;
 }
 
+// The site's name is one long word: it has to fit on narrow phones.
+.about-section .about_content h2 {
+  font-size: min(30px, 7vw);
+}
+
 // Long texts: local and county pages, policies.
 .long-text {
   h2 {

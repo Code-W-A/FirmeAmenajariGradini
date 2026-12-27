@@ -399,6 +399,7 @@
   }
   header.header-nav.menu_style_home_one a.navbar_brand {
     margin-top: 21px;
+    margin-right: 12px;
   }
   header.header-nav.menu_style_home_one .ace-responsive-menu > li > a {
     padding: 37px 10px 27px 8px;
@@ -411,9 +412,9 @@
     padding: 30px 20px 30px 10px;
   }
   header.header-nav.menu_style_home_one ul.ace-responsive-menu li.add_listing {
-    height: 33px;
+    height: 36px;
     top: 0;
-    width: 100px;
+    width: 130px;
     vertical-align: baseline;
   }
   header.header-nav.menu_style_home_one
@@ -422,11 +423,13 @@
     a {
     top: -28px;
   }
-  header.header-nav.menu_style_home_one.style2
+  header.header-nav.menu_style_home_one
     ul.ace-responsive-menu
-    li.add_listing
+    li.add_listing.list-inline-item
     a {
-    line-height: 0.7;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
   }
   .sign_up_btn .btn {
     width: auto;
