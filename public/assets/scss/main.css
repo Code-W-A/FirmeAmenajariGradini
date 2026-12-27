@@ -9934,7 +9934,7 @@ form.home5_advanced_search_form
   margin: 45px 45px 45px 0px;
   position: relative;
 }
-@media (max-width: 767px) {
+@media (max-width: 992px) {
   .inner_page_breadcrumb .breadcrumb_content {
     margin-top: 116px;
   }

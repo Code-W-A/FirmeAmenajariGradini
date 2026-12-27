@@ -56,7 +56,7 @@ const index = async ({
   // }
 
   return (
-    <SiteShell banner>
+    <SiteShell banner={mode !== "detail"}>
       {hideHero && mode !== "detail" && (
         <BreadCrumbBanner title={pageH1} breadcrumbs={breadcrumbs} />
       )}

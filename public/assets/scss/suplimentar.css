@@ -512,7 +512,10 @@
 }
 
 /* Pages framed by SiteShell have no breadcrumb banner: keep content clear of
-   the fixed header (same offset as .inner_page_breadcrumb). */
-.site-shell-main {
-  margin-top: 88px;
+   the fixed header (same offset as .inner_page_breadcrumb). Up to 992px the
+   phone menu takes its own place in the page. */
+@media (min-width: 993px) {
+  .site-shell-main {
+    margin-top: 88px;
+  }
 }
