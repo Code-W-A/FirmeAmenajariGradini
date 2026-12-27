@@ -3,7 +3,7 @@ import React from "react";
 
 export default function FormularContact() {
   return (
-    <a className="details custom-alignment">
+    <div className="details custom-alignment">
         <div className="tc_content">
       <button
         className="btn btn-thm btn-lg"
@@ -17,6 +17,6 @@ export default function FormularContact() {
         Formular contact
       </button>
       </div>
-    </a>
+    </div>
   );
 }

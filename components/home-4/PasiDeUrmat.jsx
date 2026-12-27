@@ -17,13 +17,12 @@ const PasiDeUrmat = () => {
                 alt={item.name}
                 width={100} // Poti regla dimensiunea dacă este necesar
                 height={100}
-                objectFit="cover"
-                layout="intrinsic" // Această proprietate asigură că dimensiunile specificate sunt respectate
+                style={{ maxWidth: "100%", height: "auto", objectFit: "cover" }}
               />
             </div>
             <div className="col-8 d-flex justify-content-center align-items-center">
               <div>
-                <h4>{item.name}</h4>
+                <h2 className="h4">{item.name}</h2>
                 <p>{item.body}</p>
               </div>
             </div>

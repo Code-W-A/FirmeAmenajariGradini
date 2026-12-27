@@ -16,6 +16,7 @@ export default function Map({ counties }) {
         alt="Harta Romaniei cu firme de amenajari gradini pe judete"
         width="398"
         height="280"
+        loading="lazy"
         className="map-img-class"
       />
       <map name="m_harta" style={{ display: "inline" }}>

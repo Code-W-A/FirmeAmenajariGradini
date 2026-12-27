@@ -300,7 +300,7 @@ ul {
     height: 20px;
     accent-color: var(--btn-third);
   }
-  form button {
+  details button {
     margin-top: 8px;
   }
   @media (max-width: 575px) {
@@ -310,6 +310,10 @@ ul {
     border-radius: 8px 8px 0 0;
     font-size: 14px;
   }
+}
+// In the page from the first paint; those who already answered never see it.
+[data-acord] .cookie-banner[data-early] {
+  display: none;
 }
 // "Refuz" and "Accept" look the same on purpose.
 .cookie-banner-choices {
@@ -379,6 +383,37 @@ ul {
   }
   a {
     text-decoration: underline !important;
+  }
+}
+
+// Home page: the green area grows with its text, on every screen.
+.home-four {
+  height: auto;
+  min-height: 100vh;
+  padding: 23vh 0 40px;
+
+  .home_iconbox_container {
+    position: static;
+    margin: 0 auto;
+  }
+  .home_content {
+    padding: 0 !important;
+  }
+  @media (max-width: 992px) {
+    min-height: 950px;
+    padding: 178px 0 40px;
+
+    .home_content {
+      padding-bottom: 40px !important;
+    }
+  }
+  @media (max-width: 767.98px) {
+    min-height: 0;
+    padding: 48px 0 60px;
+
+    .home_content {
+      padding-bottom: 0 !important;
+    }
   }
 }
 
@@ -1157,7 +1192,7 @@ textarea.form-control {
 }
 // breadcrumb
 .style2 .breadcrumb-item.active {
-  color: var(--color-primary) !important;
+  color: var(--btn-third) !important;
 }
 .inner_page_breadcrumb .breadcrumb-item a,
 .inner_page_breadcrumb .breadcrumb-item.active {

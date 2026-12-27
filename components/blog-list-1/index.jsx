@@ -1,20 +1,11 @@
-import CopyrightFooter from "../common/footer/CopyrightFooter";
-import Footer from "../common/footer/Footer";
-import Header from "../common/header/DefaultHeader";
-import MobileMenu from "../common/header/MobileMenu";
+import SiteShell from "@/components/layout/SiteShell";
 import BreadCrumbBlog from "./BreadCrumbBlog";
 import Blog from "./Blog";
 import RecentArticles from "./RecentArticles";
 
 const index = ({ articole = [], breadcrumbs }) => {
   return (
-    <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
-
+    <SiteShell banner>
       {/* <!-- Main Blog Post Content --> */}
       <section className="blog_post_container bgc-f7">
         <div className="container">
@@ -44,22 +35,7 @@ const index = ({ articole = [], breadcrumbs }) => {
         {/* End .container */}
       </section>
 
-      {/* <!-- Our Footer --> */}
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-      {/* <!-- Our Footer Bottom Area --> */}
-      {/* <section className="footer_middle_area pt40 pb40">
-        <div className="container">
-          <CopyrightFooter />
-        </div>
-      </section> */}
-    </>
+    </SiteShell>
   );
 };
 

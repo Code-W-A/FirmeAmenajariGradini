@@ -18,7 +18,7 @@ const PropertyHeader = ({ firma }) => {
             className="logo1 img-fluid"
             src={firma?.logo?.finalUri || FALLBACK_LOGO}
             alt={firma?.logo?.alt || `${firma?.siteName || "Firma"} logo`}
-            priority
+            preload
           />
           <div className="d-flex flex-column justify-content-center align-items-center">
             <h1 className="m-0 fw-bold fz20">{firma?.siteName}</h1>

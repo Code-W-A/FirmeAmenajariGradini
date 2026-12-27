@@ -1,8 +1,5 @@
+import SiteShell from "@/components/layout/SiteShell";
 import ListSearch from "@/components/common/ListSearch";
-import CopyrightFooter from "../../common/footer/CopyrightFooter";
-import Footer from "../../common/footer/Footer";
-import Header from "../../common/header/DefaultHeader";
-import MobileMenu from "../../common/header/MobileMenu";
 
 import BreadCrumbBanner from "./BreadCrumbBanner";
 import FeaturedItem from "./FeaturedItem";
@@ -59,13 +56,7 @@ const index = async ({
   // }
 
   return (
-    <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
-
+    <SiteShell banner>
       {hideHero && mode !== "detail" && (
         <BreadCrumbBanner title={pageH1} breadcrumbs={breadcrumbs} />
       )}
@@ -152,22 +143,7 @@ const index = async ({
       {relatedNavigation}
       <CallToAction />
 
-      {/* <!-- Our Footer --> */}
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-      {/* <!-- Our Footer Bottom Area --> */}
-      {/* <section className="footer_middle_area pt40 pb40">
-        <div className="container">
-          <CopyrightFooter />
-        </div>
-      </section> */}
-    </>
+    </SiteShell>
   );
 };
 

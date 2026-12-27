@@ -45,10 +45,13 @@ const CookieBanner = ({ gaId }) => {
     if (reopened) panel.current?.focus();
   }, [reopened]);
 
-  if (isPrivate || !consent.known) return null;
+  if (isPrivate) return null;
 
-  const choose = (purposes) => {
-    saveConsent(purposes);
+  // The banner comes with the page's HTML, before the answer is known. Its
+  // choices are forms because React then keeps a choice made before the scripts
+  // have loaded.
+  const choose = (form) => {
+    saveConsent(form.getAll("scop"));
     if (!reopened) return;
     setReopened(false);
     openedFrom.current?.focus();
@@ -63,6 +66,8 @@ const CookieBanner = ({ gaId }) => {
           className="cookie-banner"
           aria-label="Setări cookie"
           tabIndex={-1}
+          data-early={consent.known ? undefined : ""}
+          data-nosnippet=""
         >
           <p>
             Cu acordul tău folosim Google Analytics, ca să vedem ce pagini sunt
@@ -71,22 +76,15 @@ const CookieBanner = ({ gaId }) => {
             josul paginii. Detalii în{" "}
             <Link href="/politica-cookie">Politica de cookie-uri</Link>.
           </p>
-          <div className="cookie-banner-choices">
-            <button type="button" onClick={() => choose([])}>
-              Refuz
-            </button>
-            <button type="button" onClick={() => choose(PURPOSES)}>
+          <form className="cookie-banner-choices" action={choose}>
+            <button type="submit">Refuz</button>
+            <button type="submit" name="scop" value={PURPOSES.join(".")}>
               Accept
             </button>
-          </div>
+          </form>
           <details open={reopened}>
             <summary>Alege separat</summary>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                choose(new FormData(event.currentTarget).getAll("scop"));
-              }}
-            >
+            <form action={choose}>
               <label>
                 <input
                   type="checkbox"

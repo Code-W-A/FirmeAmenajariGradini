@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { buildSearchPath } from "@/utils/searchDestination";
+import Icon from "../Icon";
 
 const CautaFirmaInput = () => {
   const [searchKey, setSearchKey] = useState("");
@@ -29,7 +30,7 @@ const CautaFirmaInput = () => {
           type="submit"
           aria-label="Cauta firma"
         >
-          <i className="fa fa-search"></i>
+          <Icon name="search" />
         </button>
       </div>
     </form>

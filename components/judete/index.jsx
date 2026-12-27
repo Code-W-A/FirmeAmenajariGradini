@@ -1,9 +1,6 @@
+import SiteShell from "@/components/layout/SiteShell";
 import ListSearchJudete from "../common/ListSearchJudete";
 import EditorialSection from "@/components/sanity/EditorialSection";
-import CopyrightFooter from "../common/footer/CopyrightFooter";
-import Footer from "../common/footer/Footer";
-import Header from "../common/header/DefaultHeader";
-import MobileMenu from "../common/header/MobileMenu";
 import BreadCrumb from "@/components/common/BreadCrumb";
 import HeroSlider from "./HeroSlider";
 import Image from "next/image";
@@ -30,13 +27,7 @@ const index = async ({
       judet || ""
     )}`;
   return (
-    <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
-
+    <SiteShell banner>
       {/* <!-- 6th Home Design --> */}
       <section className="home-listing-slider hight-fx p0">
         <div className="container-fluid p0">
@@ -116,22 +107,7 @@ const index = async ({
 
       <CallToAction />
 
-      {/* <!-- Our Footer --> */}
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-      {/* <!-- Our Footer Bottom Area --> */}
-      {/* <section className="footer_middle_area pt40 pb40">
-        <div className="container">
-          <CopyrightFooter />
-        </div>
-      </section> */}
-    </>
+    </SiteShell>
   );
 };
 

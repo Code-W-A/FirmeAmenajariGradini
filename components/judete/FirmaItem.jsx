@@ -52,11 +52,11 @@ const FirmaItem = ({ firme = [], params }) => {
         <div className="details">
           <div className="tc_content p10">
             {/* <p className="text-thm">{item?.type}</p> */}
-            <h3>
+            <h2 className="h3">
               <Link href={buildCompanyPath(item) || "/amenajari-gradini"}>
                 {item?.siteName}
               </Link>
-            </h3>
+            </h2>
             {item?.metaDescription && <p>{item.metaDescription}</p>}
 
           </div>

@@ -5,8 +5,9 @@ import { buildCompanyPath } from "@/utils/companyPath";
 const FALLBACK_IMAGE = "/assets/categorii/amenajari-gradini-si-spatii-verzi.svg";
 
 // Listing card. No "use client": rendered on the server in listings and in
-// the browser for ?slug= search results.
-const CompanyCard = ({ firma, priority = false }) => {
+// the browser for ?slug= search results. `heading` is the level of the company
+// name: h2 right under the page title, h3 inside a section with its own title.
+const CompanyCard = ({ firma, priority = false, heading: Heading = "h2" }) => {
   const image = firma?.imagini?.imgs?.[0];
   return (
     <div className="col-md-3 col-lg-3">
@@ -25,7 +26,8 @@ const CompanyCard = ({ firma, priority = false }) => {
                   .join(" - ") ||
                 "Firma amenajari gradini"
               }
-              priority={priority}
+              preload={priority}
+              fetchPriority={priority ? "high" : undefined}
             />
             <div className="thmb_cntnt">
               <ul className="tag mb0">
@@ -37,7 +39,7 @@ const CompanyCard = ({ firma, priority = false }) => {
           </div>
           <div className="details">
             <div className="tc_content p10">
-              <h3 className="fz20">{firma?.siteName}</h3>
+              <Heading className="h3 fz20">{firma?.siteName}</Heading>
             </div>
             <div className="fp_footer p10">
               <ul className="fp_meta float-start mb0">

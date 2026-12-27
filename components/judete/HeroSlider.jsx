@@ -10,7 +10,8 @@ const HeroSlider = () => {
         src="/assets/images/header-categorie.jpg"
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
         sizes="100vw"
         style={{ objectFit: "cover" }}
       />

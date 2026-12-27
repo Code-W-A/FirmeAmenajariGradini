@@ -1,10 +1,8 @@
+import SiteShell from "@/components/layout/SiteShell";
 import CountyDirectory from "@/components/listings/CountyDirectory";
 import Blogs from "../common/Blogs";
-import MobileMenu from "../common/header/MobileMenu";
 import Header from "./Header";
 import LookingItem from "./LookingItem";
-import CopyrightFooter from "../common/footer/CopyrightFooter";
-import Footer from "../common/footer/Footer";
 import PasiDeUrmat from "./PasiDeUrmat";
 import Image from "next/image";
 import Map from "../map/Map";
@@ -18,13 +16,7 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
   // noStore();
 
   return (
-    <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
-
+    <SiteShell header={<Header />} banner>
       {/* <!-- 4th Home Slider --> */}
       <section className="pt0 pb0">
         <div className="home-four">
@@ -67,9 +59,9 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
                 <h2 className="fz18 txt-color-third w-75 mx-auto text-center mb20">
                   SERVICII OFERITE DE FIRMELE DE PE PORTAL
                 </h2>
-                <ul className="home4_iconbox mb0">
+                <div className="home4_iconbox mb0">
                   <LookingItem categorii={categorii} />
-                </ul>
+                </div>
                 <p className="fz18 txt-color-third w-75 mx-auto text-center mt10">
                   <span className="flaticon-upload mr10" />
                   Vezi mai multe specializări
@@ -324,7 +316,12 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
           <div className="row pt0">
             <div className="col-md-12 col-lg-12">
               <div className="row">
-                <FeaturedItem params={null} firme={firme} searchParams={null} />
+                <FeaturedItem
+                  params={null}
+                  firme={firme}
+                  searchParams={null}
+                  cardHeading="h3"
+                />
               </div>
               {/* End .row */}
 
@@ -361,25 +358,8 @@ const index = async ({ firme, articole, categorii, counties = [] }) => {
           </div>
         </div>
       </section> */}
-      {/* <!-- Our Footer --> */}
       <CountyDirectory counties={counties} />
-
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-      {/* <!-- Our Footer Bottom Area --> */}
-      {/* <section className="footer_middle_area pt40 pb40">
-        <div className="container">
-          <CopyrightFooter />
-        </div>
-      </section> */}
-      {/* <CookieBanner /> */}
-    </>
+    </SiteShell>
   );
 };
 

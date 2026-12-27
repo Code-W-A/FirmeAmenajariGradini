@@ -1064,16 +1064,6 @@
     left: auto;
     right: 80px;
   }
-  .home-four {
-    background-image: linear-gradient(
-      to right,
-      var(--color-primary) 0%,
-      var(--color-primary) 100%
-    );
-    margin-top: 1px !important;
-    height: 950px;
-    padding-bottom: 30px;
-  }
   .home-one {
     margin-top: 0;
   }
@@ -1283,9 +1273,6 @@
   }
   .home_content {
     padding: 300px 0 400px !important;
-  }
-  .home_content.home4 {
-    padding: 350px 0 40px !important;
   }
   .home_content.listing {
     padding: 40px 0 !important;
@@ -1873,9 +1860,6 @@
   }
   .checkout_form .checkout_coupon form button.btn3 {
     position: relative;
-  }
-  .home_content.home4 {
-    padding: 250px 0 30px !important;
   }
   .main-banner-wrapper .carousel-btn-block {
     bottom: 12%;
@@ -2535,9 +2519,6 @@
   .main-banner-wrapper .carousel-btn-block .carousel-btn.left-btn,
   .main-banner-wrapper .carousel-btn-block .carousel-btn.right-btn {
     display: none;
-  }
-  .home_content.home4 {
-    padding: 120px 0 30px !important;
   }
   .banner-style-one .owl-dots {
     bottom: 20px;
@@ -3267,9 +3248,6 @@
   }
   #main2 .filter_open_btn {
     top: -55px;
-  }
-  .home_content.home4 {
-    padding: 30px 0 0px !important;
   }
 
   .app_grid .apple_btn .icon,

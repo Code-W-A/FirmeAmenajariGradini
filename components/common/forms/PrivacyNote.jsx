@@ -4,7 +4,10 @@ import Link from "next/link";
 const PrivacyNote = ({ children, className = "privacy-note" }) => (
   <p className={className}>
     {children} Detalii în{" "}
-    <Link href="/politica-confidentialitate">
+    <Link
+      href="/politica-confidentialitate"
+      className="text-decoration-underline"
+    >
       Politica de confidențialitate
     </Link>
     .

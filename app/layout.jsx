@@ -6,6 +6,7 @@ import { canonicalUrl } from "@/utils/siteUrl";
 import { DEFAULT_OG_IMAGE } from "@/utils/seoDefaults";
 import JsonLd from "@/components/common/JsonLd";
 import { buildOrganizationLd } from "@/utils/schemaOrg";
+import { MARK_ANSWERED } from "@/lib/consent";
 // import { LoadScript } from "@react-google-maps/api";
 
 const defaultMetadata = {
@@ -129,8 +130,13 @@ const nunito = localFont({
 export default function RootLayout({ children }) {
   const organizationLd = buildOrganizationLd();
   return (
-    <html lang="ro" data-scroll-behavior="smooth">
+    // MARK_ANSWERED adds an attribute that React does not know about.
+    <html lang="ro" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: MARK_ANSWERED }} />
+        <noscript>
+          <style>{".cookie-banner{display:none}"}</style>
+        </noscript>
         <link
           rel="apple-touch-icon"
           sizes="180x180"

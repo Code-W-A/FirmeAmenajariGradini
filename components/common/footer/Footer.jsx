@@ -4,6 +4,7 @@ import LinkInstitutii from "./LinkInstitutii";
 import Image from "next/image";
 import Button from "../CommonButton";
 import CautaFirmaInput from "../cauta-firma-input/CautaFirmaInput";
+import Icon from "../Icon";
 import CookieSettingsButton from "@/components/Cookies/CookieSettingsButton";
 
 // Public contact address; the email line and button render only when it is set.
@@ -29,7 +30,7 @@ const Footer = () => {
           {CONTACT_EMAIL && (
             <div className="mt20">
               <p className="fz20 txt-color-third">
-                <i className="fa fa-envelope-o mr10"></i>
+                <Icon name="envelope-o" className="mr10" />
                 <strong>Email</strong> -{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="email-class">
                   {CONTACT_EMAIL}
@@ -53,7 +54,7 @@ const Footer = () => {
                   }}
                   navigare={`mailto:${CONTACT_EMAIL}`}
                 >
-                  <i className="fa fa-envelope mr7"></i> E-mail
+                  <Icon name="envelope" className="mr7" /> E-mail
                 </Button>
               )}
               <Button
@@ -64,7 +65,7 @@ const Footer = () => {
                 }}
                 navigare={"contact"}
               >
-                <i className="fa fa-paper-plane mr7"></i> Contact
+                <Icon name="paper-plane" className="mr7" /> Contact
               </Button>
             </div>
           </div>
@@ -74,7 +75,7 @@ const Footer = () => {
 
       <div className="col-sm-5 col-md-5 col-lg-3 col-xl-3">
         <div className="footer_qlink_widget">
-          <h3>Info portal</h3>
+          <h2>Info portal</h2>
           <ul className="list-unstyled">
             <li>
               <Link href="/despre-noi">Despre noi</Link>
@@ -118,7 +119,7 @@ const Footer = () => {
 
       <div className="col-sm-7 col-md-7 col-lg-4 col-xl-4">
         <div className="footer_qlink_widget">
-          <h3>Caută și Contactează Firma Apropiată</h3>
+          <h2>Caută și Contactează Firma Apropiată</h2>
           <p>
             Gaseste cea mai apropiata firma in functie de orasul in care te
             afli. Noteaza-l in caseta de cautare de mai jos si intra in contact.

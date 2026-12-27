@@ -14,7 +14,8 @@ const Blog = ({ articole = [] }) => {
               <Image
                 width={731}
                 height={438}
-                priority={index === 0}
+                preload={index === 0}
+                fetchPriority={index === 0 ? "high" : undefined}
                 className="img-whp cover w-100"
                 src={item?.image?.finalUri || FALLBACK_IMAGE}
                 alt={item?.image?.alt || item?.siteName || "Articol blog"}
@@ -26,9 +27,9 @@ const Blog = ({ articole = [] }) => {
 
           <div className="details">
             <div className="tc_content p10">
-              <h3 className="mb15 fz20">
+              <h2 className="h3 mb15 fz20">
                 <Link href={`/blog/${item.slug}`}>{item.siteName}</Link>
-              </h3>
+              </h2>
               <p>{item?.metaDescription?.slice(0, 285)}</p>
             </div>
             {/* End .tc_content */}
@@ -43,7 +44,9 @@ const Blog = ({ articole = [] }) => {
                 </li>
               </ul>
               <Link className="fp_pdate float-end text-thm" href={`/blog/${item.slug}`}>
-                Citeste mai mult <span className="flaticon-next"></span>
+                Citeste mai mult
+                <span className="visually-hidden">: {item.siteName}</span>{" "}
+                <span className="flaticon-next"></span>
               </Link>
             </div>
             {/* End fb_footer */}

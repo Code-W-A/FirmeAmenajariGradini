@@ -61,6 +61,8 @@ const OurMission = () => {
             className="img-fluid w100"
             src="/assets/gradina-fericita.svg"
             alt=""
+            preload
+            fetchPriority="high"
           />
         </div>
       </div>

@@ -121,7 +121,7 @@ html {
 body {
   background-attachment: fixed;
   background-color: #ffffff;
-  color: #777777;
+  color: #6e6e6e;
   font-size: 16px;
   line-height: 1.642;
   overflow-x: hidden;
@@ -6300,7 +6300,7 @@ form.home5_advanced_search_form
 .feat_property.home8 ul.tag li:last-child,
 .properti_city.home6 .thumb .thmb_cntnt ul.tag li:last-child,
 .feat_property.list .dtls_headr ul.tag li:last-child {
-  background-color: var(--color-primary);
+  background-color: var(--btn-third);
   margin-right: 0;
 }
 
@@ -6536,7 +6536,8 @@ form.home5_advanced_search_form
   line-height: 20px;
 }
 
-.feat_property .details .tc_content h3 {
+.feat_property .details .tc_content h3,
+.feat_property .details .tc_content .h3 {
   font-size: 18px;
 
   color: #484848;
@@ -6545,7 +6546,8 @@ form.home5_advanced_search_form
   margin-bottom: 15px;
 }
 
-.feat_property .details .tc_content h3:hover {
+.feat_property .details .tc_content h3:hover,
+.feat_property .details .tc_content .h3:hover {
   color: var(--color-primary) !important;
 }
 
@@ -8264,6 +8266,7 @@ form.home5_advanced_search_form
 
 .our-hot-offer {
   background-image: url("../serviceparalax.webp");
+  background-size: max(100vw, 1920px) auto;
   height: "auto";
   /* height: 581px; */
 }
@@ -9562,12 +9565,9 @@ form.home5_advanced_search_form
   padding-left: 70px;
 }
 
-.footer_about_widget h3,
-.footer_qlink_widget h3,
-.footer_contact_widget h3,
-.footer_social_widget h3,
-.footer_apps_widget h3 {
+.footer_qlink_widget h2 {
   color: #ffffff;
+  font-size: 24px;
   font-weight: bold;
   margin-bottom: 25px;
 }

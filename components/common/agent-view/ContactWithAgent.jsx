@@ -183,7 +183,7 @@ const ContactWithAgent = ({ firma }) => {
                 <div className="contact-info">
                   {(firma?.telefonUnu || firma?.telefonDoi) && (
                     <>
-                      <h5 className="mt0">NUMAR TELEFON</h5>
+                      <h3 className="h5 mt0">NUMAR TELEFON</h3>
                       {[firma?.telefonUnu, firma?.telefonDoi]
                         .filter(Boolean)
                         .map((phone) => (
@@ -195,19 +195,19 @@ const ContactWithAgent = ({ firma }) => {
                   )}
                   {firma?.adresa && (
                     <>
-                      <h5>ADRESA</h5>
+                      <h3 className="h5">ADRESA</h3>
                       <p>{firma.adresa}</p>
                     </>
                   )}
                   {firma?.categorie && (
                     <>
-                      <h5>SERVICII</h5>
+                      <h3 className="h5">SERVICII</h3>
                       <p>{firma.categorie}</p>
                     </>
                   )}
                   {openingHours.length > 0 && (
                     <>
-                      <h5>PROGRAM</h5>
+                      <h3 className="h5">PROGRAM</h3>
                       <ul className="list-unstyled">
                         {openingHours.map((item) => (
                           <li
@@ -222,7 +222,7 @@ const ContactWithAgent = ({ firma }) => {
                   )}
                   {priceRange && (
                     <>
-                      <h5>INTERVAL PRET</h5>
+                      <h3 className="h5">INTERVAL PRET</h3>
                       <p>{priceRange}</p>
                     </>
                   )}

@@ -11,7 +11,7 @@ const CallToAction = ({ className }) => {
           <div className="col-lg-6 col-sm-12 text-center text-lg-start">
             <div className="start_partner tac-smd ">
               <h2>Vrei sa îți promovezi serviciile?</h2>
-              <p className="fz18">
+              <p className="fz20 fw-bold">
                 Contactează-ne și îți putem oferi o soluție personalizată pentru
                 afacerea ta!
               </p>
@@ -46,9 +46,8 @@ const CallToAction = ({ className }) => {
                 alt=""
                 width={400} // Poti regla dimensiunea dacă este necesar
                 height={400}
-                objectFit="cover"
                 className="position-absolute image-cta d-none d-lg-block"
-                layout="intrinsic" // Această proprietate asigură că dimensiunile specificate sunt respectate
+                style={{ maxWidth: "100%", height: "auto", objectFit: "cover" }}
               />
             </div>
           </div>

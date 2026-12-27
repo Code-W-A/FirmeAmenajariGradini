@@ -1,20 +1,11 @@
+import SiteShell from "@/components/layout/SiteShell";
 import CallToAction from "../common/CallToAction";
-import CopyrightFooter from "../common/footer/CopyrightFooter";
-import Footer from "../common/footer/Footer";
-import Header from "../common/header/DefaultHeader";
-import MobileMenu from "../common/header/MobileMenu";
 import BreadCrumbBanner from "./BreadCrumbBanner";
 import OurMission from "./OurMission";
 
 const index = ({ breadcrumbs }) => {
   return (
-    <>
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
-
+    <SiteShell banner>
       {/* <!-- Inner Page Breadcrumb --> */}
       <BreadCrumbBanner breadcrumbs={breadcrumbs} />
 
@@ -40,22 +31,7 @@ const index = ({ breadcrumbs }) => {
       {/* <!-- Start Call to Action --> */}
       <CallToAction className={"pt40 bgc-white"} />
 
-      {/* <!-- Our Footer --> */}
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-      {/* <!-- Our Footer Bottom Area --> */}
-      {/* <section className="footer_middle_area pt40 pb40">
-        <div className="container">
-          <CopyrightFooter />
-        </div>
-      </section> */}
-    </>
+    </SiteShell>
   );
 };
 

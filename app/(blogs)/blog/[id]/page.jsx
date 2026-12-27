@@ -1,8 +1,6 @@
+import SiteShell from "@/components/layout/SiteShell";
 import RelatedPost from "@/components/blog-details/RelatedPost";
 import ShareLinks from "@/components/blog-details/ShareLinks";
-import Footer from "@/components/common/footer/Footer";
-import Header from "@/components/common/header/DefaultHeader";
-import MobileMenu from "@/components/common/header/MobileMenu";
 import Image from "next/image";
 import PostDate from "@/components/common/PostDate";
 import BreadCrumb from "@/components/common/BreadCrumb";
@@ -106,15 +104,9 @@ const BlogDetailsDynamic = async props => {
   );
 
   return (
-    <>
+    <SiteShell banner>
       <JsonLd data={articleLd} />
       <BreadcrumbsJsonLd items={breadcrumbs} />
-
-      {/* <!-- Main Header Nav --> */}
-      <Header />
-
-      {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
 
       {/* <!-- Main Blog Post Content --> */}
       <section className="blog_post_container bgc-f7">
@@ -142,12 +134,14 @@ const BlogDetailsDynamic = async props => {
                   </ul>
                   <div className="thumb">
                     <Image
-                      width={692}
-                      height={414}
+                      width={blog?.image?.width || 500}
+                      height={blog?.image?.height || 500}
+                      sizes="(max-width: 1200px) 100vw, 1080px"
                       className="w-100 h-100 cover"
                       src={blog?.image?.finalUri || FALLBACK_IMAGE}
                       alt={blog?.image?.alt || blog?.siteName || "Articol blog"}
-                      priority
+                      preload
+                      fetchPriority="high"
                     />
                   </div>
 
@@ -187,16 +181,7 @@ const BlogDetailsDynamic = async props => {
         {/* End .container */}
       </section>
 
-      {/* <!-- Our Footer --> */}
-      <section className="footer_one">
-        <div className="container">
-          <div className="row">
-            <Footer />
-          </div>
-        </div>
-      </section>
-
-    </>
+    </SiteShell>
   );
 };
 

@@ -2,7 +2,7 @@ import AgencyDetails from "@/components/agency-details";
 import CompanyCard from "@/components/listings/CompanyCard";
 import PromotionSection from "./PromotionSection";
 
-const FeaturedItem = ({ firme = [], params, renderMode }) => {
+const FeaturedItem = ({ firme = [], params, renderMode, cardHeading }) => {
   const mode = renderMode || (params ? "detail" : "home");
 
   if (mode === "detail" && firme.length === 0) {
@@ -19,7 +19,8 @@ const FeaturedItem = ({ firme = [], params, renderMode }) => {
     <CompanyCard
       key={item._id || item.id || item.documentId || item.slug}
       firma={item}
-      priority={idx < 2}
+      heading={cardHeading}
+      priority={idx === 0 && mode === "listing"}
     />
   ));
 };
