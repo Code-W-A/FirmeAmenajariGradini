@@ -8,7 +8,6 @@ import { isReservedSlug } from "@/utils/reservedPaths";
 
 export const revalidate = 60;
 
-const FIXED_ROUTES = ["/", "/amenajari-gradini", "/blog"];
 const CMS_STATIC_SLUGS = [
   "contact",
   "cum-functioneaza",
@@ -28,6 +27,9 @@ function lastModified(...dates) {
   }
 }
 
+const newest = (rows) =>
+  lastModified(rows.map((row) => row._updatedAt).sort().at(-1));
+
 async function sitemapEntries() {
   const { staticPages, counties, landings, companies, companyCount, articles, redirects } =
     await getSitemapContent();
@@ -46,7 +48,10 @@ async function sitemapEntries() {
     });
   }
 
-  FIXED_ROUTES.forEach((path) => add(path));
+  // These pages change with what they list.
+  add("/", { date: newest(companies) });
+  add("/amenajari-gradini", { date: newest(companies) });
+  add("/blog", { date: newest(articles) });
   CMS_STATIC_SLUGS.forEach((slug) => {
     const page = staticPagesBySlug.get(slug);
     add(`/${slug}`, { seo: staticPageSeo(slug, page), date: lastModified(page?._updatedAt) });

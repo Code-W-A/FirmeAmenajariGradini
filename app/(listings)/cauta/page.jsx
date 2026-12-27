@@ -32,16 +32,17 @@ export const metadata = {
   title: pageTitle("Cauta firme de amenajari spatii verzi"),
   description:
     "Cauta un furnizor de servicii de amenajari spatii verzi in apropiere si solicita o oferta personalizata.",
-  robots: { index: false, follow: true },
   openGraph: {
     title: "Cauta firme de amenajari spatii verzi",
     description:
       "Cauta un furnizor de servicii de amenajari spatii verzi in apropiere si solicita o oferta personalizata.",
-    url: canonicalUrl("/cauta"),
+    url: canonicalUrl("/amenajari-gradini"),
     images: [DEFAULT_OG_IMAGE],
   },
+  // The same companies as /amenajari-gradini, with a search form: that page is
+  // the one for Google.
   alternates: {
-    canonical: canonicalUrl("/cauta"),
+    canonical: canonicalUrl("/amenajari-gradini"),
   },
 };
 

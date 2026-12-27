@@ -17,13 +17,12 @@ export function isIndexablePage(path, seo) {
 }
 
 // Pages that are indexable only with their own body text from Sanity. Their
-// built-in fallbacks are placeholders (legal) or generic copy (about, how it
-// works, services) and must not compete in search.
+// built-in fallbacks are placeholders (legal) or generic copy (how it works,
+// services) and must not compete in search.
 const CMS_CONTENT_REQUIRED_SLUGS = new Set([
   "terms",
   "politica-confidentialitate",
   "politica-cookie",
-  "despre-noi",
   "cum-functioneaza",
   "service",
 ]);
